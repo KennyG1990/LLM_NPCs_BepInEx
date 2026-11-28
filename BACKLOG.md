@@ -1,3 +1,5 @@
+> Documentation routing updated 2026-11-28T17:25:38-05:00 (America/Toronto): [MIGRATION.md](MIGRATION.md) and [owning issue #1](https://github.com/KennyG1990/LLM_NPCs_BepInEx/issues/1) identify current task state. The dated status/handoff/completion claims below are preserved historical context, not a second live checklist. Existing specification, acceptance and workflow requirements retain their scope unless an authorized decision changes them.
+
 # ══════════════════════════════════════════════════════════════════════════
 # TASK #34 — LIVE MODDING (Ken: "mod the game live, no recompile every time") +
 # TASK #35 — STANDALONE (Ken: "the released mod must run WITHOUT the dashboard")

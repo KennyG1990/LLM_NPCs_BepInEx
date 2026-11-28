@@ -1,0 +1,9 @@
+# Going Medieval agent startup
+
+**DOCUMENTATION CUTOVER — effective 2026-11-28T17:25:38-05:00 (America/Toronto).** GitHub issues are the task record. Read [MIGRATION.md](MIGRATION.md) and [the owning First Hearth issue #1](https://github.com/KennyG1990/LLM_NPCs_BepInEx/issues/1) with its later comments. Notion is read-only for development agents; the documentation keeper maintains its published view. Existing workflow, ownership, approval, validation, integration and release requirements remain in force.
+
+Before work, retrieve the owning issue and all later comments with `gh issue view 1 --repo KennyG1990/LLM_NPCs_BepInEx --comments` or the authenticated GitHub connector. Discover existing tasks with `gh issue list --repo KennyG1990/LLM_NPCs_BepInEx --state open`. A checkout does not include these records.
+
+Follow [the preserved engineering workflow](https://github.com/KennyG1990/Dev/blob/main/docs/projects/going-medieval/WORKFLOW.md) and the governing specification linked by the issue. Preserve active owners, file claims, acceptance, required tests/review, approval and branch/integration/release controls. Reconcile the actual local candidate and dirty work before changing it; documentation publication proves no code integration or runtime success. If issue/private-document access is unavailable, record that recovery blocker.
+
+Write the task checkpoint and evidence to its GitHub issue, durable decisions/specifications to the appropriate repository documents, and friction/remedy/resolution proof to the owning issue. Do not maintain the same engineering checklist in Notion or a second local ledger. The documentation keeper publishes the human view and preserves human contributions.

@@ -1,5 +1,7 @@
 # Going Medieval LLM NPCs
 
+**DOCUMENTATION CUTOVER — effective 2026-11-28T17:25:38-05:00 (America/Toronto).** GitHub issues are the task record. Read [MIGRATION.md](MIGRATION.md) and [the owning First Hearth issue #1](https://github.com/KennyG1990/LLM_NPCs_BepInEx/issues/1) with its later comments. Notion is read-only for development agents; the documentation keeper maintains its published view. Existing workflow, ownership, approval, validation, integration and release requirements remain in force.
+
 This is a BepInEx mod that adds an AI influence layer to Going Medieval settlers without replacing the vanilla simulation. The game keeps authority over pathfinding, jobs, needs, and world state. The mod reads settler context, asks Player2 for a bounded command, validates it, then injects an allowed action back into the game.
 
 ## Current Architecture
@@ -99,7 +101,7 @@ See `MOD_STATE_GAP_SPEC.md` for the current verified state, gaps, and evidence l
 
 ## Roadmap
 
-The AI Influence system roadmap is locked in `PLAN.md`. The next implementation slice starts with `05 - NPC Memory System.md`, followed by `01 - AI Dialogues with NPCs.md`, then `09 - AI Actions System.md`.
+The governing current task is [First Hearth issue #1](https://github.com/KennyG1990/LLM_NPCs_BepInEx/issues/1). `PLAN.md` and the numbered design documents retain the broader architecture and original roadmap; their historical next-slice statements do not select today's active work. Read the issue and current private engineering index before changing scope.
 
 Intentional deferrals are tracked in `DEFERRED_BACKLOG.md` so broad systems like diplomacy, plague, settlement combat, multi-backend support, and polished UX are not confused with the next active slice.
 

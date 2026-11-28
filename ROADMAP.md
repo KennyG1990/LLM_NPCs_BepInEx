@@ -1,3 +1,5 @@
+> Documentation routing updated 2026-11-28T17:25:38-05:00 (America/Toronto): [MIGRATION.md](MIGRATION.md) and [owning issue #1](https://github.com/KennyG1990/LLM_NPCs_BepInEx/issues/1) identify current task state. The dated status/handoff/completion claims below are preserved historical context, not a second live checklist. Existing specification, acceptance and workflow requirements retain their scope unless an authorized decision changes them.
+
 # ROADMAP — AI Influence for Going Medieval (LLM_NPCs)
 
 _Append-only. Top section = the forward SCALING ROADMAP (Ken, 2026-07-12). Bottom section = verified
