@@ -1,3 +1,7 @@
+<!-- universal-workflow:pointer:start -->
+**Agent entry point** · Load [WORKFLOW.md](WORKFLOW.md) and the project adapter before work. The approved universal procedure supersedes older embedded summaries. Preserve local safety and release controls.
+<!-- universal-workflow:pointer:end -->
+
 # Going Medieval agent startup
 
 **DOCUMENTATION CUTOVER — effective 2026-11-28T17:25:38-05:00 (America/Toronto).** GitHub issues are the task record. Read [MIGRATION.md](MIGRATION.md) and [the owning First Hearth issue #1](https://github.com/KennyG1990/LLM_NPCs_BepInEx/issues/1) with its later comments. Notion is read-only for development agents; the documentation keeper maintains its published view. Existing workflow, ownership, approval, validation, integration and release requirements remain in force.
