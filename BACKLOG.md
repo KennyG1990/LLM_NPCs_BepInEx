@@ -1733,11 +1733,11 @@ Open next: architect consult on HouseComplete (village queue empty) → RENDER K
 ## HOST MEMORY WALL [REPRODUCED x2]: game hard-hangs ~1 min after world-live (2026-07-12 ~14:45)
 
 Load chain works (poisoning fix VERIFIED twice more — world-live 14:26 and 14:41), but BOTH sessions hard-hung ~60-90s post-live: WatchDog logged "+1468 MB, Free RAM: 985 MB", then the OS paged the game out (watch caught working set collapsing 3.1GB→1.56GB mid-hang) and the main thread never came back. Host: 32GB total, ~27GB held by other apps (a dozen Chrome processes ≈3GB, Antigravity ×2, Discord, claude CLI). NOT a mod defect — mod loop + telemetry + crisis systems all ran until the paging storm.
-**Mitigation running: RAM-gated launch** — retry loop launches only when host free RAM > 5GB (checks every 2 min, 30 min cap), else parks for Ken. **Ken's lever (flagged in chat): close spare Chrome windows or reboot; the game needs ~5GB headroom at world-live.**
+**Mitigation running: RAM-gated launch** — retry loop launches only when host free RAM > 5GB (checks every 2 min, 30 min cap), else parks for Ken. **Memory recovery options: close spare Chrome windows or reboot; the game needs ~5GB headroom at world-live.**
 
 ## PARKED on host memory (2026-07-12 15:20) — RAM-gate never opened
 
-RAM-gated relaunch waited 30 min for >5GB free; host DECLINED 4.7→1.7GB with the game OFF (something else growing — Chrome suspected). Game cycled down clean; RAM sentinel armed (wakes on >5GB). Everything mod-side is VERIFIED and documented; the only blocker is host headroom (Ken's lever, flagged in chat twice). Village proposal delivered; SaveGuard flag pending consumption on next stable boot.
+RAM-gated relaunch waited 30 min for >5GB free; host DECLINED 4.7→1.7GB with the game OFF (something else growing — Chrome suspected). Game cycled down clean; RAM sentinel armed (wakes on >5GB). Everything mod-side is VERIFIED and documented; the only blocker is host headroom. Village proposal delivered; SaveGuard flag pending consumption on next stable boot.
 
 ## SPECIFIED: VERTICAL CONSTRUCTION (S3) — upper floors + underground cellars (Ken's directive 2026-07-12 ~16:00)
 
@@ -1987,7 +1987,7 @@ Dashboard backlog (recorded): input endpoint should do the move-to-primary+bound
 
 ## THE NO-HOUSE ROOT CAUSE [REPRODUCED in log]: radius-2 infinite loop — SNAPSHOT-FIRST siting deployed (2026-07-13 ~00:40)
 
-Ken (rightly): no visible village progress The log had the receipt: "site search begin (radius 2..18)" EVERY TICK — when the 50ms budget expires MID-RING, resume saves the ring but not the position inside it; a ring that can't finish in one budget NEVER advances. The search has been spinning at radius 2 for hours = no full pass = the shack fallback (which requires a COMPLETED failed pass) never fired = beds 0/4 forever.
+Finding: no visible village progress The log had the receipt: "site search begin (radius 2..18)" EVERY TICK — when the 50ms budget expires MID-RING, resume saves the ring but not the position inside it; a ring that can't finish in one budget NEVER advances. The search has been spinning at radius 2 for hours = no full pass = the shack fallback (which requires a COMPLETED failed pass) never fired = beds 0/4 forever.
 **FIX DEPLOYED: SNAPSHOT-FIRST SITING** — the house search now WAITS for the sliced worldmap scan (~1 min/session), then the snapshot prefilter makes candidates near-free and the full pass completes in a tick or two → either the longhouse sites at the leader's pad or the shack fallback finally triggers. Also: per-pass (not per-slice) search logging; deploy-order goof owned (build-while-running → copy failed; kill→deploy→launch enforced).
 50-min watch armed: THE HOUSE QUEST is the headline verdict.
 
@@ -2129,7 +2129,7 @@ SPECIFIED (next unit, DEFERRED past Gate 1 — needs a dashboard restart which w
 Suggested commit title: feat(rag): embedding-powered semantic memory retrieval via Player2 /v1/embeddings (core + validation)
 
 ## TWO LIVE JOB DEFECTS ROOT-CAUSED + FIXED (Ken, observed during Gate 1 run 2026-07-13 ~02:40) — Status: VERIFIED offline (staged)
-Ken, live: prevent hauling from monopolizing the workforce + "fallback for everyone to hunt... people with shitty hunting skill end up hunting boars and dying because they suck."
+Playtest requirement: prevent hauling from monopolizing the workforce + "fallback for everyone to hunt... people with shitty hunting skill end up hunting boars and dying because they suck."
 
 **Defect A — hunt deaths (TWO compounding causes, both fixed):**
 1. `FoodGatherer.HuntWildAnimals` designated BOTH `Wild` AND `WildAggressive` (boars/bears/wolves) for hunting. WildAggressive charges and mauls low-skill hunters. FIX: designate SAFE game only (`Wild`) — never auto-hunt WildAggressive. LAW: dangerous game is a future war-party actuator (skilled+armed only), never the starving-colony food loop.
