@@ -979,8 +979,7 @@ namespace GoingMedieval.LLM_NPCs
         {
             try
             {
-                // *** UNIVERSAL RESEARCH GATE (Ken, 2026-07-13: "EVERYthing that requires
-                // research MUST be gated on the research itself") *** This is the single
+                // *** UNIVERSAL RESEARCH GATE (Design, 2026-07-13: enforce every research prerequisite) *** This is the single
                 // chokepoint EVERY building commit passes through — workstations
                 // (TryPlaceBuildingNear) and house/plan/defense pieces (TryPlaceBuildingAt).
                 // Gate here => nothing the colony hasn't legally unlocked can ever be

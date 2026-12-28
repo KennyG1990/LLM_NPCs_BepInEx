@@ -1,6 +1,6 @@
 # Quick Start - Going Medieval LLM NPCs
 
-Game root: `E:\SteamLibrary\steamapps\common\Going Medieval`
+Game root: `%STEAM_LIBRARY%\steamapps\common\Going Medieval`
 
 ## Agent iteration loop (no desktop automation needed)
 
@@ -34,7 +34,7 @@ The C# plugin no longer requires an OpenRouter API key or native SQLite plugin D
 ## Build
 
 ```batch
-cd /d F:\DEV_ENV\projects\Mods\Going Medieval\LLM_NPCs_BepInEx
+cd /d .
 dotnet restore
 dotnet build --configuration Release
 ```
@@ -56,14 +56,14 @@ deploy.bat
 Manual equivalent:
 
 ```batch
-copy /Y bin\Release\net472\LLM_NPCs.dll "E:\SteamLibrary\steamapps\common\Going Medieval\BepInEx\plugins\LLM_NPCs.dll"
-copy /Y bin\Release\net472\Newtonsoft.Json.dll "E:\SteamLibrary\steamapps\common\Going Medieval\BepInEx\plugins\Newtonsoft.Json.dll"
+copy /Y bin\Release\net472\LLM_NPCs.dll "%STEAM_LIBRARY%\steamapps\common\Going Medieval\BepInEx\plugins\LLM_NPCs.dll"
+copy /Y bin\Release\net472\Newtonsoft.Json.dll "%STEAM_LIBRARY%\steamapps\common\Going Medieval\BepInEx\plugins\Newtonsoft.Json.dll"
 ```
 
 ## Start Backend
 
 ```batch
-cd /d F:\DEV_ENV\projects\Mods\Going Medieval\LLM_NPCs_BepInEx
+cd /d .
 python dashboard\dashboard_server.py
 ```
 
@@ -99,9 +99,9 @@ $env:GM_DASHBOARD_WATCH = "0"
 | Artifact | Path |
 | --- | --- |
 | Dashboard | `http://127.0.0.1:8714` |
-| Source DLL | `F:\DEV_ENV\projects\Mods\Going Medieval\LLM_NPCs_BepInEx\bin\Release\net472\LLM_NPCs.dll` |
-| Deployed DLL | `E:\SteamLibrary\steamapps\common\Going Medieval\BepInEx\plugins\LLM_NPCs.dll` |
-| BepInEx log | `E:\SteamLibrary\steamapps\common\Going Medieval\BepInEx\LogOutput.log` |
+| Source DLL | `.\bin\Release\net472\LLM_NPCs.dll` |
+| Deployed DLL | `%STEAM_LIBRARY%\steamapps\common\Going Medieval\BepInEx\plugins\LLM_NPCs.dll` |
+| BepInEx log | `%STEAM_LIBRARY%\steamapps\common\Going Medieval\BepInEx\LogOutput.log` |
 | Mod logs | `%USERPROFILE%\AppData\LocalLow\Foxy Voxel\Going Medieval\LLM_NPCs\logs\` |
 | SQLite DB | `%APPDATA%\Going Medieval\LLM_NPCs\memory\npc_memory.sqlite3` |
 

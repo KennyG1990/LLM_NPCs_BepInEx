@@ -12,7 +12,7 @@ namespace GoingMedieval.LLM_NPCs
     /// This is the programmatic "right-click a bow -> Equip" for capable hunters.
     ///
     /// GAME-LEGAL chain (decompiled ground truth — NO stat cheat, Ken principle
-    /// "force the REAL action"):
+    /// execute the real game action):
     ///   pile.IsForbidden = false;
     ///   pile.equipTarget = humanoid;                 // private field (reflection)
     ///   humanoid.Inventory.AddEquipOrder(pile);       // public

@@ -11,8 +11,7 @@ namespace GoingMedieval.LLM_NPCs
     ///   (2) the research that unlocks it has been COMPLETED
     ///       (CurrentVillageData.GetUnlockedItems() contains it).
     ///
-    /// Ken, 2026-07-13: "how the fuck did they plant a cabbage field without the
-    /// research to do that." The mod was grabbing CropfieldRepository.GetFirst() and
+    /// Design, 2026-07-13: gate crops behind their research requirements. The mod was grabbing CropfieldRepository.GetFirst() and
     /// planting it with no unlock check. This mirrors the game's own gating so the mod
     /// never builds/plants what a player couldn't.
     ///

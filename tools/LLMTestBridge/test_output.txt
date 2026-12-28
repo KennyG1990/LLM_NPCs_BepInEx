@@ -3,7 +3,7 @@ model: google/gemini-2.0-flash-001
 primary_model_only: true
 models_endpoint: https://openrouter.ai/api/v1/models
 preflight_ms: 327
-mod_config_path: E:\SteamLibrary\steamapps\common\Going Medieval\BepInEx\config\com.goingmedieval.llm_npcs.cfg
+mod_config_path: %STEAM_LIBRARY%\steamapps\common\Going Medieval\BepInEx\config\com.goingmedieval.llm_npcs.cfg
 preflight_result: valid
 
 == Context Validation ==

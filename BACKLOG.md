@@ -1,8 +1,8 @@
 > Documentation routing updated 2026-11-28T17:25:38-05:00 (America/Toronto): [MIGRATION.md](MIGRATION.md) and [owning issue #1](https://github.com/KennyG1990/LLM_NPCs_BepInEx/issues/1) identify current task state. The dated status/handoff/completion claims below are preserved historical context, not a second live checklist. Existing specification, acceptance and workflow requirements retain their scope unless an authorized decision changes them.
 
 # ══════════════════════════════════════════════════════════════════════════
-# TASK #34 — LIVE MODDING (Ken: "mod the game live, no recompile every time") +
-# TASK #35 — STANDALONE (Ken: "the released mod must run WITHOUT the dashboard")
+# TASK #34 — LIVE MODDING (Design: runtime changes without repeated builds) +
+# TASK #35 — STANDALONE (Design: standalone operation for release)
 RECONCILE:
   - WHY THE DB IS IN THE DASHBOARD (Ken's question): deploy.bat DELETES
     System.Data.SQLite.dll + SQLite.Interop.dll from plugins — the mod once had C#
@@ -20,9 +20,7 @@ RECONCILE:
   field + UnpatchSelf() in OnDestroy. Unit 2 next: install ScriptEngine, deploy to
   scripts/, prove F6 reload takes a code change live, colony intact.
 
-# TASK #33 — REAL HOUSES (Ken, 07-10): "they built the same 2-room shack, now on a
-# mountain. Is it possible to design spatial awareness + integrate thought/want, or
-# do I hand-author blueprints?" ANSWER: possible, no hand-authoring — the shack is a
+# TASK #33 — REAL HOUSES (Design, 07-10): vary layouts beyond the two-room starter dwelling ANSWER: possible, no hand-authoring — the shack is a
 # HARDCODED template (HouseBuilder N=4, fixed 2-room), not a limitation. We place
 # cell-by-cell (TryPlaceBuildingAt), have full spatial awareness (WorldMap), and the
 # LLM already emits JSON. Missing piece = the PACKER.
@@ -113,9 +111,7 @@ AAR — CRITICAL LESSON (near-miss): I spiralled into "the new code isn't runnin
   endpoint + a colony_status "seconds ago" freshness badge would have caught this in one
   read. Banked. VERIFIED-DEAD kill-streak (5s) fixed the earlier real stale-DLL issue.
 
-# TASK #32 — WORLDMAP: full 3D spatial awareness (Ken, 07-09): "settlers must know
-# the ENTIRE map — build up (towers), down (cellars), start new villages, war each
-# other." ENGINE consumes the full map deterministically; LLM only handles INTENT.
+# TASK #32 — WORLDMAP: full 3D spatial awareness (Design, 07-09): map-wide awareness, vertical construction, settlement growth and conflict ENGINE consumes the full map deterministically; LLM only handles INTENT.
 RECONCILE (mounted the ref mod + decompiled):
   - MYTH BUSTED: GoingMedievalMCP (nexus 92) does NOT rasterize terrain. Full tool
     list (DLL + dist/index.js) = 22 observer/order tools (get_settlers/buildings/
@@ -138,8 +134,7 @@ ARCHITECTURE (Ken's key unlock): the LLM never eats the grid. Engine reads the f
 
 ## UNIT 2+3 CLOSE ◐ — "SiteScorer (deterministic) + leader-voice HouseSitePlanner (LLM)"
 ## (suggested commit: feat(planner): leader-voice site planning — LLM preference -> deterministic SiteScorer)
-KEN DIRECTIVE: "ask the villagers where they want to build, then find a spot that
-  satisfies it — if everything's deterministic there's no creativity." Voice =
+KEN DIRECTIVE: include resident preferences in site selection Voice =
   ELECTED LEADER (Ken's pick; ties to governance). Split: geometry deterministic,
   CHOICE creative.
 IMPLEMENTED:
@@ -187,7 +182,7 @@ REVIEW: gaps #1(overview) + #3(plan producer) CLOSED; #2(map view) + #4(needs de
   used a scratch save_id like the /api/plan test; harmless (self-heals) but note it.
   TOOLS: none.
 
-# DASHBOARD DATA-GAP AUDIT (Ken, 07-09: "what are we NOT tracking, fix it")
+# DASHBOARD DATA-GAP AUDIT (Design, 07-09: audit missing simulation data)
 RECONCILE: dashboard is SETTLER-CENTRIC + DB-driven. Tabs: Memories/Dialogue/
   Character Sheet/Relationships/Simulator/Incidents/Game Control/World Systems
   (orders,diplomacy,disease,combat,romance,entities,events). Mod feeds via POST:
@@ -260,14 +255,14 @@ NEXT (Unit 2, spec — needs Ken's heuristic input): SiteScorer — consume Surf
 AAR — SUSTAIN: mounted the actual ref mod + read its real tool surface instead of
   accepting the "they rasterize the map" premise — it was false; saved us copying a
   thing that doesn't exist. Found the game hands us the whole map in one array. WORK:
-  Ken's engine/LLM split resolved the "LLM can't read a huge grid" tension cleanly —
+  Ken's engine/LLM split resolved the summarize the grid before inference tension cleanly —
   bank that division for every future planner leg. TOOLS: none new.
 
 # TASK #31 — EQUIP LOGIC (Ken, 07-09, high-return survival fix): settlers equip
 # gear their job needs. Unit 1 = hunters auto-equip a ranged weapon from stockpile
 # (direct link in the overnight starvation death-chain: hunters assigned, no bows).
 RECONCILE (Explore + decompile, cited): NO equip-assign code exists today.
-PROVEN CHAIN (game-legal, no stat cheat — Ken principle "force the real action"):
+PROVEN CHAIN (game-legal, no stat cheat — Ken principle use actual game actions):
   pile.IsForbidden=false; pile.equipTarget=<humanoid> (private field, reflection);
   humanoid.Inventory.AddEquipOrder(pile)  => game AUTO-fires EquipGoal
   (WorkerGoapAgent.cs:223-236; the game's own OnEquipOrder recipe at
@@ -347,7 +342,7 @@ DEAD model slots (config exists, no LLM behind them):
   planner   -> the LLM-as-village-planner brain was NEVER built (building is
                100% deterministic). /api/plan storage exists but nothing writes it.
   chronicle -> death life-stories are deterministic templates (gm_systems.py), not LLM.
-DECISION (Ken): "Both in sequence" — Unit 1 clean keys, Unit 2 UI. Dead slots =
+DECISION (Design): implement both in order — Unit 1 clean keys, Unit 2 UI. Dead slots =
   RESERVE greyed (pending Ken confirm; recommended reserve-not-delete).
 
 ## UNIT 1 SPEC (workflow): "every live LLM layer is a distinct selectable task;
@@ -382,7 +377,7 @@ DESIGN (minimal extension, reuse the fetch/list machinery):
      task) LLMClient.TaskModels[task]; Global keeps existing SetModel behavior.
   3. Per-task readout block: 4 live rows (label + current model + "→ use global"
      clear); planner + chronicle rows GREYED "not yet wired" (Ken: reserve-greyed).
-  4. PROVIDER GATE: if LLMClient.Provider != "openrouter", grey the selector +
+  4. PROVIDER GATE: if LLMClient.Provider != keep OpenRouter reserved, grey the selector +
      readout with note "Consolidated under Player2 — per-task models apply on
      OpenRouter." (matches the client behavior; no false knobs).
 ASSUMPTIONS: no behavior change under Player2; setting a task model live updates
@@ -403,7 +398,7 @@ IMPLEMENTED (MenuIntegration.cs + Plugin.cs:631 call site):
   - Per-task readout: 4 live rows (label + current model or "(uses global model)"
     + "→ global" clear that sets sentinel "player2"); planner + chronicle rows
     GREYED "reserved — not yet wired" (Ken: reserve-greyed).
-  - PROVIDER GATE: Provider!="openrouter" => task buttons disabled + _assignTarget
+  - PROVIDER GATE: Provider!=keep OpenRouter reserved => task buttons disabled + _assignTarget
     forced "", readout shows "(inactive — Player2 uses one model for every layer)".
   Helpers added: DrawTargetButton/TaskLabel/TargetConfig/CurrentModelForTarget/
     AssignModelToTarget/DrawPerTaskReadout/DrawTaskRow/DrawReservedRow.
@@ -848,7 +843,7 @@ colony assigns jobs but never equips for them. Fix:
    crafting it if none exists (bow production chain later).
 
 ## 🔥 NEXT SESSION #0a — BLUEPRINT DIAGNOSTICS READER (Ken principle:
-## "the mod must be aware of everything the user is aware of")
+## track all player-visible game state)
 Live proof (research table STATS panel): the game exposes per-blueprint
 blockers — "Building can't be reached" / "Not enough allowed resources
 (0/80 wood)" / "No settler with necessary construction skills (10)". Our
@@ -898,7 +893,7 @@ not farmland") and gives the LLM a compact spatial summary it can reason over.
 This is the substrate for Village Plan v2 zoning below — build it FIRST.
 ✅ this session: storage-pressure expansion verified (127 loose piles → 4 zones).
 
-## 🔥 NEXT SESSION — VILLAGE PLAN v2 (Ken: "plan for the future")
+## 🔥 NEXT SESSION — VILLAGE PLAN v2 (Design: anticipate future needs)
 The colony builds ITEMS, not a VILLAGE. Needed: a persistent SITE PLAN.
 1. ZONING: house plot (sized for target pop, e.g. 4x4 rooms + expansion strip),
    work yard (research/crafting tables TOGETHER, near stockpile, not mid-field),
@@ -914,7 +909,7 @@ The colony builds ITEMS, not a VILLAGE. Needed: a persistent SITE PLAN.
 4. Save at end of every dev cycle (stop blueprint-litter churn permanently).
 
 ## 🎯 DESIGN BAR (Ken, this session): reference docs are the finished-mod spec
-`C:\Users\Moshi\Desktop\X4 AI Influence\AI Influence - Systems - Going Medieval`
+`%USERPROFILE%\Desktop\X4 AI Influence\AI Influence - Systems - Going Medieval`
 (00-Overview … 11-Gameplay Examples; incl. 06 Romance & Marriage = lineages:
 courtship → children, father's surname, LLM-written family backstories.)
 Strategic layer must PLAN AHEAD, not react ("not a child reacting to emotions"):
@@ -1034,7 +1029,7 @@ _devops.py endpoints (/api/dev/build,
   save would share a canonical ID; add a disambiguator if it ever occurs.
 
 Actionable, ordered backlog derived from the blueprint documents in
-`C:\Users\Moshi\Desktop\X4 AI Influence\AI Influence - Systems - Going Medieval`
+`%USERPROFILE%\Desktop\X4 AI Influence\AI Influence - Systems - Going Medieval`
 and the locked priority order in `PLAN.md`. Deferrals live in `DEFERRED_BACKLOG.md`.
 
 Legend: ✅ done+verified · ◐ implemented, not fully verified · ☐ not started · 🖥 host-gated (needs dotnet build / game runtime on host)
@@ -1099,8 +1094,7 @@ Legend: ✅ done+verified · ◐ implemented, not fully verified · ☐ not star
   StockpileManager is a non-live/template manager, OR CanPlaceStockpile has an
   unmet precondition invisible to reflection. RESOLUTION REQUIRES decompiling
   CanPlaceStockpile (ILSpy on E:\...\Going Medieval_Data\Managed\Assembly-CSharp.dll)
-  — do NOT attempt another blind reflection build. RECOMMENDED PIVOT: "NPCs
-  build their own BUILDINGS" (Ken's actual ask) is better served by
+  — do NOT attempt another blind reflection build. RECOMMENDED PIVOT: independent NPC construction (Ken's actual ask) is better served by
   BaseBuildingManager.CanPlace(blueprint,gridPos,angle,silentLogs) + the proven
   TryTriggerBuild path than by stockpile ZONES; validate buildings first, treat
   stockpile zones as a separate follow-up gated on the decompile.
@@ -1205,7 +1199,7 @@ Legend: ✅ done+verified · ◐ implemented, not fully verified · ☐ not star
   once the live manager instance is resolved.
 - ☐ B4 autonomous initiative loop (pressure-driven propose→place→build→memory)
 
-## Colony planner v1 (Ken: "planning houses, mining, stockpiles, food")
+## Colony planner v1 (Design: coordinate housing, mining and storage)
 
 - ✅ POST /api/construction/plan: needs→proposals→orders with role affinity,
   idempotency, auto_approve. LIVE RUN: farm plot, food stockpile, stockpile
@@ -1349,7 +1343,7 @@ Chronicle fodder observed (for #27 Death History / doc 08): "The Death of Margar
 
 **Shipped and live-validated this cycle:**
 1. **StockpileZoner v3 VERIFIED**: `4 zones roled (food=50 waste=26 ids) | nearest [redcurrant=Y dungbrick=n] | dump [redcurrant=n dungbrick=Y]` — pantry legally rejects waste, dump rejects food, confirmed by the game's own IsBlueprintAllowed. Poop-with-food is fixed at the filter level. (v3.0 caught its own bad census — 79-weapon sub-cache from an early-break — and refused to act; v3.1 aggregates all repo fields.) Zone filters persisted via manual save (Start.sav 2:04:40 AM, timestamp-verified).
-2. **Site leash + camp-moves-first (#32 slice 2, Ken: "house a mile from their stockpile")**: SiteScorer.MaxLeash=35 hard cap; ColonyBuilder moves the CAMP to the leader's chosen site BEFORE construction. Live race found+fixed on reload: PlanOnce ran before home restore (homeX=-1 → no leash → 84-tile site → camp ping-pong, orphan campfire at (130,100)). Fix: Establish BEFORE PlanOnce; PlanOnce and camp-mover both gated on !BuiltState.HouseComplete (persisted truth, not the in-memory flag). Reload-proven: home RESTORED, siteplan idle, cookfire committed at (159,5,179) beside the house.
+2. **Site leash + camp-moves-first (#32 slice 2, Design: excessive travel between home and storage)**: SiteScorer.MaxLeash=35 hard cap; ColonyBuilder moves the CAMP to the leader's chosen site BEFORE construction. Live race found+fixed on reload: PlanOnce ran before home restore (homeX=-1 → no leash → 84-tile site → camp ping-pong, orphan campfire at (130,100)). Fix: Establish BEFORE PlanOnce; PlanOnce and camp-mover both gated on !BuiltState.HouseComplete (persisted truth, not the in-memory flag). Reload-proven: home RESTORED, siteplan idle, cookfire committed at (159,5,179) beside the house.
 3. **EventInteractor v1 DEPLOYED** (#34): reads GameEventSystem.RunningEvents → BuildDialogContent (title/body/options), leader LLM answers by index (task="story_event", colony reality in prompt), applied main-thread via GameEventSystemController.EventOptionChosen. Discipline: LLM decides or NOBODY does — "NEEDS PLAYER" surfaces in telemetry, no guessed defaults. Negative path verified live ("events: (no events)"); POSITIVE PATH PENDING a real event firing.
 4. **Stale-DLL gotcha refined**: deploy can land on disk AFTER the game loads the old DLL into memory (dll_in_sync lies about the RUNNING code). New protocol: kill → build+deploy → verify deployed mtime is fresh (<120s) → ONLY then launch. Absence of new telemetry lines = the tell.
 
@@ -1379,7 +1373,7 @@ Chronicle fodder observed (for #27 Death History / doc 08): "The Death of Margar
 **#37 CRISIS REACTOR v1 BUILT + DEPLOYED (compile-clean), validation blocked:**
 - ColonyAlerts.LastNutrition exposed; crisis = nutrition < pop*6.
 - FoodGatherer.Crisis: session caps (HuntCap 16/ForageCap 40 — the exact bounds that starved Llangefni) IGNORED in crisis; per-tick marks raised; ColonyBuilder passes WorkRadius*3 (venture out).
-- JobRouter.CrisisRouteAll: ALL settlers → Hunting/Harvesting/PlantCropfields/Cooking/Hauling/Animal/Fishing prio 1 (Animal = husbandry — Ken: "farmers can literally breed animals"); Research/Art suspended to 4. ExitCrisis lets skill routing reassert.
+- JobRouter.CrisisRouteAll: ALL settlers → Hunting/Harvesting/PlantCropfields/Cooking/Hauling/Animal/Fishing prio 1 (Animal = husbandry — Design: support livestock breeding); Research/Art suspended to 4. ExitCrisis lets skill routing reassert.
 - EquipManager v2: ground piles COUNT (stockpile-stored preferred) — v1 reported "NONE in stockpile" over visible weapons twice; honest census (ranged stored/ground + melee seen) in every report.
 - Census line gets "⚠CRISIS(food)" prefix.
 
@@ -1389,7 +1383,7 @@ Chronicle fodder observed (for #27 Death History / doc 08): "The Death of Margar
 
 **For Ken to check on the host (fastest → slowest):**
 1. Did Going Medieval auto-update today? (Steam updates can remove/replace winhttp.dll / doorstop files in the game dir.)
-2. Antivirus/Defender quarantine of E:\SteamLibrary\...\Going Medieval\winhttp.dll (proxy DLLs are a common false positive).
+2. Antivirus/Defender quarantine of %STEAM_LIBRARY%\...\Going Medieval\winhttp.dll (proxy DLLs are a common false positive).
 3. Launch the game from Steam manually and look for the LLM toolbar top-right at the main menu.
 
 **Next session (once injection works): load Dowsby → expect "⚠CRISIS(food)" census, caps ignored (hunt/forage counts climbing past 16/40), all-hands food jobs, honest equip census — then watch them NOT starve.**
@@ -1454,9 +1448,9 @@ Chronicle fodder observed (for #27 Death History / doc 08): "The Death of Margar
 **EXPERIENCE-gate catch (Ken''s eyeball standard vindicated again):** machine state fully advanced but the dialog WINDOW stayed open on screen — a zombie window (headless OnClose skips the UI teardown that a player click performs). Fixed same-hour: `DialogViewManager.CloseSilent()` (decompiled — closes the view WITHOUT re-firing the choice event) invoked after every successful apply; zombie cleared live by clicking the already-applied option. ◐ CloseSilent pending its first live exercise on the next choice event.
 **#34 status: read ✅ · classify ✅ · decide ✅ · apply ✅ · dialog-teardown ◐ (deployed, awaiting next event).** Doc 02''s "engine answers the game''s events as the player" requirement is now DEMONSTRATED; remaining doc-02 scope is the AI-generated/rumor-propagation layer (P5).
 
-## TOOL MILESTONE — full game API index BUILT ✅ (2026-07-11 ~19:40, Claude Code; Ken asked "did you ever build it?")
+## TOOL MILESTONE — full game API index BUILT ✅ (2026-07-11 ~19:40, Claude Code; Implementation check)
 
-**`F:\DEV_ENV\projects\Mods\Going Medieval\GameApiIndex\`** (sibling of the repo — deliberately OUTSIDE git):
+**`%PROJECTS%\Mods\Going Medieval\GameApiIndex\`** (sibling of the repo — deliberately OUTSIDE git):
 - `src\` — the ENTIRE Assembly-CSharp.dll decompiled: **3,558 .cs files** (ilspycmd 8.2.0 project mode, exit 0). Greppable ground truth for every class/method/field in the game.
 - `api_index.txt` — flat signatures index, **54,670 lines**, format `Namespace.Type :: kind :: signature` (kind = class|method|property|FIELD|event — the field/property distinction that caused today''s DialogContent bug is first-class).
 - `INDEX_META.txt` — DLL sha256 + mtime stamp. **REGENERATE AFTER EVERY GAME PATCH** (rerun ilspycmd + `python build_index.py`); verify sha against the installed DLL before trusting.
@@ -1475,8 +1469,8 @@ Chronicle fodder observed (for #27 Death History / doc 08): "The Death of Margar
 4. **JobType full-name resolution** — short-name scan grabs `Unity.Jobs.LowLevel.Unsafe.JobType` first; `Enum.ToObject` throws (WeaponChain boost now uses `NSMedieval.State.WorkerJobs.JobType`).
 
 **TOOLING SHIPPED (Ken''s directives, both live):**
-- **GameApiIndex** (`F:\DEV_ENV\projects\Mods\Going Medieval\GameApiIndex\`): full 3,558-file decompile + 54,670-line signatures index + sha-stamped meta. Acceptance-tested on the day''s three name-lies; then immediately used to crack #1-#4 above (grep → source → fix, minutes each).
-- **HOW_THINGS_WORK.md** (same folder, Ken: "for future mod makers"): the intent layer — 11 sections covering coordinates, construction lifecycle, roofs, stockpiles, production (quality prefixes!), equipment, events/dialogs (the whole answer path), jobs/GOAP, research/food/death, the reflection survival kit, and the doorstop gotcha. STANDING RULE: every new ground-truthed mechanism gets a dated entry — this doc is part of the workflow''s DOCUMENT step now.
+- **GameApiIndex** (`%PROJECTS%\Mods\Going Medieval\GameApiIndex\`): full 3,558-file decompile + 54,670-line signatures index + sha-stamped meta. Acceptance-tested on the day''s three name-lies; then immediately used to crack #1-#4 above (grep → source → fix, minutes each).
+- **HOW_THINGS_WORK.md** (same folder, Design: support future mod authors): the intent layer — 11 sections covering coordinates, construction lifecycle, roofs, stockpiles, production (quality prefixes!), equipment, events/dialogs (the whole answer path), jobs/GOAP, research/food/death, the reflection survival kit, and the doorstop gotcha. STANDING RULE: every new ground-truthed mechanism gets a dated entry — this doc is part of the workflow''s DOCUMENT step now.
 
 **Process lessons banked:** (a) save-gate WORKS (two aborted deploys caught a silently-failed save — the recap screen eats ESC; always story-continue after world-load before ESC protocols); (b) diagnostic-first pays: the DIAG lines turned "invisible sling" from a mystery into four named piles in one relaunch.
 
@@ -1550,7 +1544,7 @@ Gate: all five doc-11 scenarios reproducible live. Grades: ✅ doc scope demonst
 
 **`game_event_new_worker_hungry`**: starving stranger at the gate → leader decided WELCOME — "Welcoming him adds labor potential despite short-term food strain, supporting long-term growth" → `OnClose(0)` applied → **`dialog view closed (CloseSilent)` — the #34 window-teardown ◐ is now ✅ (first live exercise)**. Judgment contrast validated: Lee (necromancer rumors, unarmed colony) REFUSED at 18:56; Jeffrey (armed colony, food recovering) WELCOMED at 21:40 — contextual decisions, not a fixed policy. The concurrent replan even anticipates the recruit ("expand workforce capacity", extra bed as active step). Doc 02 read/decide/apply is now ✅ on all paths incl. teardown; watching pop 3→4 for the physical join.
 **Also this cycle:** budget-deferred event retry deployed (sticky-Failed removed; the 21:31 missed-recruitment class of failure can''t recur — deferred events show `deferred (budget) — retry HH:MM` and re-attempt when the window rolls). Note honestly: the retry path itself wasn''t exercised live (the relaunch reset the budget window and the decision went through immediately); it validates at the next genuine budget exhaustion.
-**OPERATOR FEEDBACK APPLIED (Ken: "timing queues not firing, you sat for half an hour")**: root cause = the game PAUSES when backgrounded, so long soaks guarded a stopped clock. Fixes: (a) persistent telemetry-staleness Monitor (alerts within ~30s of a pause → immediate refocus); (b) soak cadence tightened while decisions/events are pending. Soak time must be LIVE colony time or it''s waste.
+**OPERATOR FEEDBACK APPLIED (Design: investigate inactive timers and queues)**: root cause = the game PAUSES when backgrounded, so long soaks guarded a stopped clock. Fixes: (a) persistent telemetry-staleness Monitor (alerts within ~30s of a pause → immediate refocus); (b) soak cadence tightened while decisions/events are pending. Soak time must be LIVE colony time or it''s waste.
 
 ## ✅ JEFFREY JOINED — recruitment full-circle; pop 3→4 (2026-07-11 ~21:50, Claude Code)
 
@@ -1589,10 +1583,10 @@ Census `pop=4`, deaths line `watching 4 settlers` — the welcomed recruit is ph
 
 **Ken spotted what every machine check missed: a bed and a door standing alone outside, connected to nothing.** Mechanism: (a) ColonyBuilder Priority-3 beds had a pre-house-era OUTDOOR FALLBACK (TryPlaceBuildingNear) when interior cells ran out — pop 4 + a small shack = lawn bed; (b) the planner''s build verb offered wood_door/hay_sleeping_spot with the same generic spiral. **Fixes deployed:** outdoor bed fallback REMOVED (interior full → honest "house extension needed (#31)" report — the shortage now feeds the Packer need instead of littering the map); planner menu stripped to stations only (camp_fire/research/fletcher); housing-managed ids (beds/doors/walls/roofs) hard-rejected by the executor with a named reason.
 **Open (next slice, live targets):** orphan CLEANUP — the existing field-bed and field-door need cancel (if blueprint) or deconstruct (if built); #32''s orphan slice now has real targets. Door origin still [HYPOTHESIS] (HouseBuilder re-adoption anchor vs earlier session debris) — inventory sweep will settle it.
-**Process note (Ken: "are you constantly watching?"):** state is watched continuously (telemetry + liveness watchdog); VISUALS are sampled — which is why the operator caught this first. Mitigation: every soak check now includes a settlement screenshot graded as a player (was already mandated; the miss was between checks). The browser viewer shows only the last captured frame — it is not a live stream.
+**Process note (Design: check continuous monitoring):** state is watched continuously (telemetry + liveness watchdog); VISUALS are sampled — which is why the operator caught this first. Mitigation: every soak check now includes a settlement screenshot graded as a player (was already mandated; the miss was between checks). The browser viewer shows only the last captured frame — it is not a live stream.
 **#31 PACKER promoted:** pop 4 + interior full + "extension needed" = the multi-room floor plan is now a live blocker, not a future nicety. It jumps the queue after the orphan cleanup.
 
-## #31 PACKER — PRIMARY LINE (Ken 2026-07-12 ~00:20: "sick of the same shitty house"; promoted over all feature passes)
+## #31 PACKER — PRIMARY LINE (Ken 2026-07-12 ~00:20: increase house variety; promoted over all feature passes)
 
 **Blocker analysis (honest):** the identical house was HARDCODED (HouseBuilder = one fixed 4x7 two-room template). The hard game-API problems (exact-cell commits, roof rules, doors, enclosure, site scoring) are ALL solved and proven — the missing piece was only ever the LAYOUT GENERATOR. It kept slipping because validation-friendly slices kept winning over the gated keystone (the task-selection bias Ken''s rules name). Corrected.
 **Slice A prototype DONE (offline, ASCII-validated — validation/packer_designs.txt):** corridor-spine generator; pop 5+ = LONGHOUSE pattern (2-wide hall-spine with hearth, rooms off it); pop<=4 = hall-room variant. Rooms by function: dorm/bedrooms (bed cells), INDOOR PANTRY (goods out of the rain), workshop, hall. Seeded variety (order/sizes/door end differ per colony). Fits the 12x12 site pad through pop 6; pop 8 = 14x12 (slice C: second building). Defects caught IN PROTOTYPE (sealed doorless chamber, double walls, pad overflow) — zero deploy cycles burned on geometry.
@@ -1695,7 +1689,7 @@ Host unrebooted, 12/12. Cycled down. Cadence continues.
 ## ATTEMPT 13 — unchanged; hourly holds (2026-07-12 ~11:25)
 Host unrebooted, 13/13. Cycled down. Cadence continues.
 
-## ROOT CAUSE FOUND (Ken, 2026-07-12 ~12:20) — the "host failure" was STEAM HANGING
+## ROOT CAUSE FOUND (Ken, 2026-07-12 ~12:20) — the host failure was STEAM HANGING
 
 All 13 load failures were the STEAM CLIENT wedged, not the box and not the game install. **Remedy: force-close Steam, restart it, relaunch the game — Ken did so; game live on a fresh instance (mod injected cleanly).** RECOVERY LADDER AMENDED: on ≥2 consecutive load-hangs, restart Steam (`taskkill /F /IM steam.exe` → `Start-Process steam://`) BEFORE further game retries — no more hourly parks for a client-side wedge. Reboot advice withdrawn; uptime was innocent.
 
@@ -1797,14 +1791,14 @@ Freeze #6 landed in the tick's pre-food region (census/alerts/director/diagnosti
 
 ## SPECIFIED (recon done, deploy-gated on Ken's play session): marsh survival pair (2026-07-12 ~18:20)
 
-**Ken started a NEW GAME: Hexham, Marsh map ("teeming with fish, land animals scarce"), small, seed 901811147.** All agent input/screen calls STOPPED (operator rule 2 — Ken is driving); passive file-only observer armed. Fresh save = clean first-boot validation of today's whole chain (home → siteplan → stockpile → cookfire → BUTCHER → beds → house → architect) whenever the mod's autonomy is enabled there.
+**Ken started a NEW GAME: Hexham, Marsh map (abundant fish and scarce land animals), small, seed 901811147.** All agent input/screen calls STOPPED (operator rule 2 — Ken is driving); passive file-only observer armed. Fresh save = clean first-boot validation of today's whole chain (home → siteplan → stockpile → cookfire → BUTCHER → beds → house → architect) whenever the mod's autonomy is enabled there.
 
 1. **FISHING mystery (recon result):** `JobType.Fishing=0x100000` is ALREADY in JobRouter.CrisisFoodJobs at prio 1, and `FishingGoal.CanStart` only needs `GetObjectCount(FishMapResource)>0` — no designation needed. Yet nobody fished during Dolgellau's crisis. Gate is live-side: goal-selection weight, water-edge pathing (FishingRadius=6), or tool. VALIDATE ON HEXHAM (fish-rich): if crisis fires and no one fishes, log FishingGoal's selection path. Do NOT code blind.
 2. **Butcher placement reachability (spec):** TryPlaceBuildingNear checks CanPlace + not-near-stockpile + no-building but never connectivity → 'UNREACHABLE' commit at (95,5,151). Game API found: nodes → Region; `PathfinderUtil+LineOfSightFilters.IsRegionReachable(WalkableModel, startRegion, endRegion)` (api_index 48883). Fix: after CanPlace accepts a cell, require an ADJACENT walkable node whose Region is reachable from the anchor settler's Region; else next cell. Also applies to TryPlaceStockpileNear + farm siting.
 
 ## CANON UPGRADE: Ken's player reference guide distilled — several specs CORRECTED (2026-07-12 ~18:45)
 
-Ken supplied the comprehensive v1.1.x player guide (Desktop) as the villagers' competence bar. Distilled to `F:\StarForge\wiki\going-medieval\player-competence-canon.md` (linked in _index). SPEC CORRECTIONS it forces:
+Ken supplied the comprehensive v1.1.x player guide (Desktop) as the villagers' competence bar. Distilled to `%NOTES%\wiki\going-medieval\player-competence-canon.md` (linked in _index). SPEC CORRECTIONS it forces:
 1. **Crisis threshold WRONG:** a settler needs ~12 raw food/DAY (a meal = 12 raw). Our crisis fires at nutrition<pop*6 = half a day's need — far too late. Raise to ~pop*12 with malnutrition signals as EARLY warning (guide: staged malnutrition slows work/heal/XP before HP loss).
 2. **Cellar V3 spec REWRITTEN by canon:** cold cellar = dig 2+ LEVELS DOWN (not v1's hillside-at-home-level), fully walled (else RAT infestation), beams every ~3 tiles (cave-ins), wicker/grated floor coldest, no-floor perimeter. **MARSH: cellars FLOOD in spring/autumn — Hexham cellars need full wall layer + mesh drainage or a well, OR store food in an elevated walled granary instead.**
 3. **V2 second-storey spec gains exact physics:** stability ground=4, −1 per horizontal step, 0=unplaceable, inherited upward free; beams 15 wood any span, wall-to-wall, not on doors/windows, GATED ON ARCHITECTURE RESEARCH (the first tech); roofs need only 2 stable edge points.
@@ -1916,11 +1910,11 @@ Decompile ground truth: the game's order channel is `HumanoidInstance.EnemyBehav
 
 ## ACTIVATION COMPLETE (Ken authorized): dashboard restarted, new code LIVE; Steam wedge re-fixed (2026-07-12 ~20:10)
 
-Two blockers cleared in sequence: (1) **"the game just closed" root-caused as the Steam wedge returning** — launches came up as hidden 160x40 windows and self-quit cleanly ~3 min in (orderly Unity teardown in Player.log = Steam handshake failure, Ken's own midday diagnosis); remedied per his banked ladder (Steam force-restart). (2) **Ken said "restart the dashboard"** — old python killed, start_dashboard.bat relaunched, **new routes verified live** (/api/romance/tick and /api/events/evolve answer 400-wants-save_id instead of 404). All five system upgrades (P5/P6/P7/P9/P10) + 30/30-tested code now SERVING. Game relaunched behind healthy Steam; definitive end-to-end validation watch in flight (staged-8 + bridge-v2 + MovementOrders mod × upgraded dashboard).
+Two blockers cleared in sequence: (1) **unexpected application exit root-caused as the Steam wedge returning** — launches came up as hidden 160x40 windows and self-quit cleanly ~3 min in (orderly Unity teardown in Player.log = Steam handshake failure, Ken's own midday diagnosis); remedied per his banked ladder (Steam force-restart). (2) **A dashboard restart was requested** — old python killed, start_dashboard.bat relaunched, **new routes verified live** (/api/romance/tick and /api/events/evolve answer 400-wants-save_id instead of 404). All five system upgrades (P5/P6/P7/P9/P10) + 30/30-tested code now SERVING. Game relaunched behind healthy Steam; definitive end-to-end validation watch in flight (staged-8 + bridge-v2 + MovementOrders mod × upgraded dashboard).
 
-## ⚠ ROOT CAUSE CORRECTION [REPRODUCED]: "the game just closed" was MY OWN RESUME CLICK hitting the X (2026-07-12 ~20:20)
+## ⚠ ROOT CAUSE CORRECTION [REPRODUCED]: unexpected application exit was MY OWN RESUME CLICK hitting the X (2026-07-12 ~20:20)
 
-The three clean self-exits (~3 min post-boot) were NOT Steam: launches now come up as a COLLAPSED 160x40 window, the mod boots fine to the menu (log proves it), and my watch's RESUME click at relative (0.856, 0.328) of a 160x40 rect lands on the TITLE BAR'S CLOSE BUTTON. Player.log clean teardown + mod's "Harmony unpatched" shutdown line at click+seconds = the game was told to quit by my click. Ken's "the game just closed" report = me. The Steam restart was innocent-but-unnecessary (own the misdiagnosis — 2nd environment-blamed self-inflicted bug today; lesson repeated: suspect your own newest behavior first).
+The three clean self-exits (~3 min post-boot) were NOT Steam: launches now come up as a COLLAPSED 160x40 window, the mod boots fine to the menu (log proves it), and my watch's RESUME click at relative (0.856, 0.328) of a 160x40 rect lands on the TITLE BAR'S CLOSE BUTTON. Player.log clean teardown + mod's "Harmony unpatched" shutdown line at click+seconds = the game was told to quit by my click. Ken's unexpected application exit report = me. The Steam restart was innocent-but-unnecessary (own the misdiagnosis — 2nd environment-blamed self-inflicted bug today; lesson repeated: suspect your own newest behavior first).
 **FIX (in the cycle + MUST move into gm_devops later):** before ANY interaction, restore the window via user32 (SW_RESTORE → SW_MAXIMIZE → SetForegroundWindow), verify rect ≥800x600, and REFUSE to click a collapsed window. WHY launches collapse now (they didn't all afternoon) still unknown — suspect: window-state inheritance from the hidden dashboard context; diagnose separately. Backlog: dashboard /api/game/input must gate on window size (the same X-button trap exists for every fractional click).
 
 ## ✅ VERIFIED (LIVE): the big end-to-end run — 30-min stable, bridge heartbeat REAL, cross-village fix REAL, siteplan SUCCEEDS (2026-07-12 ~20:35)
@@ -1933,7 +1927,7 @@ Window-restore guard worked (1936x1096 restored from 160x40; the X-button trap i
 - **Rounds ran with 0 moves — CORRECT:** faction_relations is empty; the designed-but-unbuilt slice is the MOD-SIDE FACTION ROSTER FEED (P6 design doc listed it deploy-gated). Named next slice: /api/diplomacy/seed route + GameTruthBridge reflection read of FactionsController roster/alignment.
 - **LIVE MOVEMENT TEST IN FLIGHT:** order 44 issued via /api/orders/issue — parser produced exactly [move_to(60,140), hold_position] (bounded, 0 unsupported). Observer watching for MovementOrders execution + the housing chain at the new site.
 
-## FREEZE DETECTOR BUILT & DEPLOYED (Ken's ask: "the game is freezing constantly") (2026-07-12 ~20:55)
+## FREEZE DETECTOR BUILT & DEPLOYED (Ken's ask: frequent freezes) (2026-07-12 ~20:55)
 
 **FreezeDetector**: a real watchdog THREAD (immune to main-thread stalls) watches a per-frame heartbeat from Plugin.Update; any stall >2s is recorded with the phase running when the beat stopped, logged on recovery to mod log + validation/freeze_log.txt + a `freeze:` telemetry line. **Honest attribution built in:** ColonyBuilder's ~30 Phase() markers + recap-dismisser/event-pump/dialogue-ui markers report as `mod:<subsystem>`; the frame clears to `engine` after mod work — so every freeze names its side of the fence (our code vs the game's own hitches: autosave, meshgen, GC). Deployed (save banked first via SaveGuard flag — consumed ✔); 40-min live run in flight; freeze_log.txt is now the standing answer to "what froze".
 Also live-validated this hour: order pipeline's NEGATIVE path (unknown settler id → honest per-step failure note) and a real settler-id order (45) reached MovementOrders and failed honestly with "no EnemyBehaviour (order slot)" → movement needs the DRAFT toggle first (banked: draft-then-order slice for the movement leg).
@@ -1941,12 +1935,12 @@ Also live-validated this hour: order pipeline's NEGATIVE path (unknown settler i
 ## FREEZE DETECTOR: FIRST BLOOD × 2 — both named freezers FIXED & deployed (2026-07-12 ~21:35)
 
 The detector earned its keep in 3 minutes flat: (1) **`FROZE 8688ms during [mod:worldmap-scan]`** — the once-per-boot full-grid pass (678k nodes × ~6 reflected reads) held the main thread 8.7s; (2) **hard hang during [storage-place]** — TryPlaceStockpileNear's ~2500-query spiral, the same water-sim-race class, caught because the camp's move to the leader's site re-triggered STORAGE-AT-HOME. Detector gap fixed too: freeze START now logs immediately (recovery-only design missed the permanent hang).
-**FIXES DEPLOYED:** worldmap scan moved to a DISPOSABLE BACKGROUND THREAD (pure C# model reads, no Unity API; stale-tear acceptable for strategy; wedge hangs the worker not the game; 180s timeout → retry) — slicing was rejected (8.7s at one 80ms slice per 12s tick = 22 min to sitplanner data). Storage spiral got the standard 50ms budget + radius-resume. 45-min validation watch in flight; freeze_log.txt is cumulative — Ken's "freezing constantly" now has a named, timestamped answer sheet.
+**FIXES DEPLOYED:** worldmap scan moved to a DISPOSABLE BACKGROUND THREAD (pure C# model reads, no Unity API; stale-tear acceptable for strategy; wedge hangs the worker not the game; 180s timeout → retry) — slicing was rejected (8.7s at one 80ms slice per 12s tick = 22 min to sitplanner data). Storage spiral got the standard 50ms budget + radius-resume. 45-min validation watch in flight; freeze_log.txt is cumulative — Ken's repeated freezes now has a named, timestamped answer sheet.
 **Suggested commit title:** `fix(freeze): watchdog-thread freeze detector with phase attribution; background worldmap scan; budgeted storage spiral`
 
 ## KEN'S AI PLAYBOOK integrated — binding map written, first rule implemented (2026-07-12 ~21:50)
 
-Ken authored `F:\Downskies\going-medieval-ai-playbook.md` (IF/THEN decision rules, [V]/[A]/[?] evidence-tagged). **Its §9 "engine-binding gap" is largely already closed** — the actuator catalog IS that binding; wrote `docs/PLAYBOOK_BINDING.md` mapping every playbook rule → actuator with per-rule status (live/staged/specced/unbound). Knowledge stack is now a QUAD: canon (WHAT) + playbook (DECIDE) + how-things-work (WHY) + actuator-catalog (HOW), all linked in the wiki.
+Ken authored `%ARCHIVE%\going-medieval-ai-playbook.md` (IF/THEN decision rules, [V]/[A]/[?] evidence-tagged). **Its §9 "engine-binding gap" is largely already closed** — the actuator catalog IS that binding; wrote `docs/PLAYBOOK_BINDING.md` mapping every playbook rule → actuator with per-rule status (live/staged/specced/unbound). Knowledge stack is now a QUAD: canon (WHAT) + playbook (DECIDE) + how-things-work (WHY) + actuator-catalog (HOW), all linked in the wiki.
 **Implemented immediately (map's priority gap #1): the 3-DAY FOOD WARNING TIER** — playbook §2 verbatim: stock < 12×3×settlers → all food jobs to prio 2, NOTHING suspended (research/art continue); telemetry census gains "⚠FOOD-LOW"; exits cleanly above buffer; crisis tier unchanged beneath it. Compiled code=0, STAGED (validation run in flight owns the current session).
 Priority gaps queued from the map: draft-then-order (combat/movement), malnutrition+blood decompile reads (medical/combat rules), room-type formation probe, trade actuator.
 
@@ -1988,25 +1982,25 @@ Eyes-on gate (Ken's directive) caught both: (1) post-click screenshot showed the
 
 ## ✅ WORLD LIVE, PIXEL-VERIFIED — the click chain is fully solved (2026-07-13 ~00:25)
 
-Ken cleared the stand-down ("carry on"). Eyes-on gate caught the LAST click bug: even on the primary monitor, the window at x=376 put the RESUME button at screen-x 2033 — PAST the primary's right edge. **The working recipe (now doctrine for every cycle): SetWindowPos to (0,0) → verify button lands on-screen → click → screenshot-verify.** Result: Romsey world-live, day 10, all four settlers on screen. Alerts visible: settlers STARVING + wounds need tending (crisis threshold pop*12 should be routing; watch confirms). 45-min validation watch armed (None-count, freezes, sliced scan, pillars, beds).
+Ken cleared the stand-down (continuation authorized). Eyes-on gate caught the LAST click bug: even on the primary monitor, the window at x=376 put the RESUME button at screen-x 2033 — PAST the primary's right edge. **The working recipe (now doctrine for every cycle): SetWindowPos to (0,0) → verify button lands on-screen → click → screenshot-verify.** Result: Romsey world-live, day 10, all four settlers on screen. Alerts visible: settlers STARVING + wounds need tending (crisis threshold pop*12 should be routing; watch confirms). 45-min validation watch armed (None-count, freezes, sliced scan, pillars, beds).
 Dashboard backlog (recorded): input endpoint should do the move-to-primary+bounds-check itself; screen endpoint must match the game PROCESS's window, not any window titled "Going Medieval" (Chrome-tab trap).
 
 ## THE NO-HOUSE ROOT CAUSE [REPRODUCED in log]: radius-2 infinite loop — SNAPSHOT-FIRST siting deployed (2026-07-13 ~00:40)
 
-Ken (rightly): "a lot of words for a village without a house." The log had the receipt: "site search begin (radius 2..18)" EVERY TICK — when the 50ms budget expires MID-RING, resume saves the ring but not the position inside it; a ring that can't finish in one budget NEVER advances. The search has been spinning at radius 2 for hours = no full pass = the shack fallback (which requires a COMPLETED failed pass) never fired = beds 0/4 forever.
+Ken (rightly): no visible village progress The log had the receipt: "site search begin (radius 2..18)" EVERY TICK — when the 50ms budget expires MID-RING, resume saves the ring but not the position inside it; a ring that can't finish in one budget NEVER advances. The search has been spinning at radius 2 for hours = no full pass = the shack fallback (which requires a COMPLETED failed pass) never fired = beds 0/4 forever.
 **FIX DEPLOYED: SNAPSHOT-FIRST SITING** — the house search now WAITS for the sliced worldmap scan (~1 min/session), then the snapshot prefilter makes candidates near-free and the full pass completes in a tick or two → either the longhouse sites at the leader's pad or the shack fallback finally triggers. Also: per-pass (not per-slice) search logging; deploy-order goof owned (build-while-running → copy failed; kill→deploy→launch enforced).
 50-min watch armed: THE HOUSE QUEST is the headline verdict.
 
 ## KEN'S PIVOT: VillageForge — offline coherent-village generator, v1 SHIPPED (2026-07-13 ~01:00)
 
-Ken (with reference screenshots of real player towns): "I don't want a fallback basic house... design some kind of system OUT of the game that can generate random coherent villages under the same context as in the game, then port it over — input mimics the game situations, output we can see and validate."
+Ken (with reference screenshots of real player towns): reject the basic fallback and validate representative inputs and outputs before porting
 **DONE THIS HOUR:** (1) starter-shack fallback DISABLED (Ken's explicit word — the system reasons toward the endgame, not toward hovels); (2) `tools/villageforge/forge.py` v1: Situation input (seed/stage 1-4/pop/biome marsh-valley-hillside) → synthetic terrain → site-scored center → plaza+street skeleton (laid at stage 1 so stage 4's walls make sense — "reasoning around the endgame") → varied houses on street-adjacent lots + great hall/church/graveyard/workshop/butcher/barn/fields/stockpile yard by stage → stage-4 wall ring w/ corner towers + gate, water gaps as moat → **village.png (the judgeable artifact) + plan.json (mod-actuator vocabulary: wood_wall_element/door/floor + rects — the port format)**. Four samples delivered to Ken (marsh st1/st2, valley st3/st4).
 **v1 flaws visible on sight (the loop working as designed):** wall hull crosses the river / isolated house across the river inside the wall (needs road-connected-component coherence: everything in the wall must reach the plaza without crossing water); houses scattered near roads instead of ALONG street edges in rows (reference look); wall is a plain bounding box (should hug the settlement organically). v2 iteration = exactly these three.
 **Port path (specced):** mod exports real Situation (WorldMap snapshot arrays + roster) → forge generates plan.json → OrderExecutor/HouseBuilder executes ordered blueprints (machinery proven). LLM hook: the architect's role becomes choosing forge PARAMETERS + naming buildings, not inventing geometry.
 
 ## VillageForge v2: PHASES + FORWARD PLANNING + 3D (Ken's directive) — shipped, iterating (2026-07-13 ~01:30)
 
-Ken: "add a phase system... needs now and needs later, more people will show up... it must also think in 3D — cellars, more than 3 floors." **v2's central mechanism: the ENDGAME master plan is generated FIRST, each phase builds a SUBSET** — phase 1's cellar is already under phase 3's great hall; the founding street grid is the same one the final walls enclose; unbuilt lots render as ghost outlines (RESERVED). Phases follow the reference guide's staged recommendations verbatim (founding: shelter+research+cold-cellar+crops+chokepoint stub → establishment: library/workshop/hall/pens → fortress: full walls+towers+keep+church+graveyard+infirmary+market → endgame district). **3D: every building carries floors(1-3) + cellar depth(0-2); cellars fully walled, beams every 3 tiles, stair shafts; renders show EVERY level as panels (L-2/L-1/surface/F2/F3)**; plan.json per phase = only that phase's new work, with cellar/upper-floor sub-specs (dig_levels, beam_every, wood_beam, wood_stair_straight — actuator vocabulary).
+Design: phase construction by current and future needs **v2's central mechanism: the ENDGAME master plan is generated FIRST, each phase builds a SUBSET** — phase 1's cellar is already under phase 3's great hall; the founding street grid is the same one the final walls enclose; unbuilt lots render as ghost outlines (RESERVED). Phases follow the reference guide's staged recommendations verbatim (founding: shelter+research+cold-cellar+crops+chokepoint stub → establishment: library/workshop/hall/pens → fortress: full walls+towers+keep+church+graveyard+infirmary+market → endgame district). **3D: every building carries floors(1-3) + cellar depth(0-2); cellars fully walled, beams every 3 tiles, stair shafts; renders show EVERY level as panels (L-2/L-1/surface/F2/F3)**; plan.json per phase = only that phase's new work, with cellar/upper-floor sub-specs (dig_levels, beam_every, wood_beam, wood_stair_straight — actuator vocabulary).
 v2.0→v2.1 fixes from LOOKING (the loop works): margin-included-road rejected every lot (built 0/0) → footprint-only collision; river-crossing hull fixed by same-landmass coherence rule. **Visible remaining (v2.2):** largest buildings (10x8 great hall) sometimes fail placement in tight rings → lot-first sizing; when the hall misses, L-2 stays empty; want row-alignment along street frontage tightened. 8 phase-sequence images delivered to Ken.
 
 ## GOAL SET (Ken /goal 2026-07-13 ~02:00): THE CHRONICLE TEST — three cumulative gates, one run, Ken's eyeballs as the final oracle
@@ -2061,10 +2055,10 @@ NEXT (the campaign headline): UNIT C PlanExecutor, then the Gate 1 fresh-save at
 **Gate 2 chain verified in DB (save Tranent):** seeded faction agent move → diplomacy_log `trade_pact` (Nonpartisan × The Ancrene Disciples) → world_events row 'Trade pact: Nonpartisan & The Ancrene Disciples' (active) → world_event_knowledge: **8 settler rows, rumor_state='rumor'**. Remaining Gate 2 evidence: the TRANSCRIPT half — the rumor surfacing in an actual settler dialogue (fires naturally when Ken talks to a settler or NPC-to-NPC dialogue triggers; read transcript + screenshot then).
 
 ## LIGHT: forge2 --terrain-only render (2026-07-13 ~03:50) — Status: VERIFIED
-Ken asked to "see the real map we're on in the generator's terms" — the export pipeline (Unit A) already provides it; added the missing eyeball step: `render_terrain()` + `--terrain-only` flag renders the raw grid (no village) in the forge palette with elevation shading (lighter = higher) and a HOME ring at --anchor. Validated: rendered Tranent 206x206, eyeballed + sent to Ken. AAR — CLEAN: no trigger fired.
+Ken asked to preview the active map in the generator — the export pipeline (Unit A) already provides it; added the missing eyeball step: `render_terrain()` + `--terrain-only` flag renders the raw grid (no village) in the forge palette with elevation shading (lighter = higher) and a HOME ring at --anchor. Validated: rendered Tranent 206x206, eyeballed + sent to Ken. AAR — CLEAN: no trigger fired.
 
 ## DEPTH LAYERS: grid export v2 + honest cellars (Ken's ask 2026-07-13 ~04:00) — Status: VERIFIED (offline; new grid file arrives at next deploy+boot)
-Ken: "it needs depth layers... every map has a maximum depth of 16 layers." The scanner already tracked verticality per column (CellarBelow = diggable voxels below surface, TowerAbove = built above) but the export shipped only the surface.
+Design: model vertical layers The scanner already tracked verticality per column (CellarBelow = diggable voxels below surface, TowerAbove = built above) but the export shipped only the surface.
 - **WorldMap.DumpGrid v2:** header now "W H Y" (Y=16 levels), FOUR blocks: classes / surface / cellar-capable depth / built-above. Compile code=0, STAGED.
 - **forge2 loader v2:** parses all blocks (old 2-block files still load — verified against the live Tranent export); `sit.depth/tower/levels`.
 - **Honest cellars:** place() clamps each building's cellar to the MIN diggable depth over its footprint — the forge can no longer plan a cellar the diggers can't execute. Validated both paths on synthetic v2 grids: pocket map → all cellars clamped to 0 (great_hall straddled the pocket edge) ; fully-diggable map → great_hall keeps C2, keep C1.
@@ -2081,7 +2075,7 @@ Activation watch verdict: world live 01:04, 40 min stable, A+B evidence lines al
 **KEN DECISION (spending surface — not mine):** dialogue lane = MaxCallsPerHour(8) − ReservedCriticalCalls(3) = 5/hr shared across ALL chatter; npc_to_npc alone suppressed 181. If Gate 2/3 transcripts matter tonight, consider raising MaxCallsPerHour (config) during the Chronicle run.
 Compile code=0 both fixes, STAGED into the deploy batch. AAR trigger: initial hypothesis (HTTP timeout) was WRONG — corrected by reading the actual async pattern before editing; law reaffirmed: mechanism before fix, never patch the hypothesis.
 
-## ORIENTATION LOCKED: renders now match the in-game view (Ken eyeballed: "it's B") — Status: VERIFIED (2026-07-13 ~04:45)
+## ORIENTATION LOCKED: renders now match the in-game view (Ken eyeballed: option B) — Status: VERIFIED (2026-07-13 ~04:45)
 Ken compared mirror candidates against his live game: the in-game view is the LEFT-RIGHT mirror of raw grid draw order. Fix: `_flipped_view()` in forge2 — ALL renders (terrain + phase panels) flip X at draw time only; plan/world coordinates never flip (plan.json hash verified unchanged after the fix). Anchor ring flips with the map. Ken's screenshot vs locked render: coastlines/islands match. LAW banked: any NEW renderer of grid data must go through _flipped_view — pixels mirror, data never does.
 
 ## GATE 3 SLICE SPECIFIED + LINK 1 BUILT: "The Raid Remembered" (doc-11 scenario 3) (2026-07-13 ~05:10)
@@ -2107,7 +2101,7 @@ Traced the full rumor→dialogue path to rule out a silent Gate 2 blocker: build
 **What's left for LIVE Gate 3 (only the ends):** link 0 = an in-game raid firing (game-scheduled — patience or a hostile event) → GameTruthBridge.ReportRaidIfRaid (staged) posts it; link 6 = the LLM actually voicing the rumor (needs lane budget + a dialogue call). Everything between is now proven.
 **Dashboard change is LIVE-SAFE to activate now** (it's the running dashboard's code, restart is Ken-authorized class) but NOT restarted mid-load — bundle with the deploy window. Suggested commit title: feat(chronicle): raids are world events (Gate 3 cascade), + end-to-end cascade integration test.
 
-## DEPLOY EXECUTED + GATE 1 ATTEMPT LIVE (Ken authorized: "game loaded, making dinner, do the rest") (2026-07-13 ~06:05)
+## DEPLOY EXECUTED + GATE 1 ATTEMPT LIVE (Ken authorized: continue the deployment test) (2026-07-13 ~06:05)
 Full cycle done: game killed + verified no straggler → build deploy code=0 dll_in_sync=TRUE → dashboard restarted while game dead (report_raid Gate 3 fix now serving, raid route 400=live) → game launched. The COMPLETE batch is now DEPLOYED for the first time: PlanExecutor + staged Tranent phase-1 plan + depth export v2 + spiral-budget freeze fix + NPC-to-NPC lane backoff + Gate 3 raid link + orientation-locked forge.
 Gate 1 hands-off watch armed (bg b09rhnvgp): waits for mod injection → 0,0 RESUME recipe → confirms WORLD LIVE → 95-min soak capturing milestones (grid-v2 4-block export, plan-loaded, house-adopted, factions-seeded, first-bed, cellar-dug, house-done, planexec progress, any raid-fed) + eyes-on shots every 15 min + FREEZE LOG watch (any [mod: attribution = Gate 1 FAIL, flagged loudly). Machine quiet (Ken at dinner) — zero human input after RESUME = the Gate 1 condition holds.
 
@@ -2135,7 +2129,7 @@ SPECIFIED (next unit, DEFERRED past Gate 1 — needs a dashboard restart which w
 Suggested commit title: feat(rag): embedding-powered semantic memory retrieval via Player2 /v1/embeddings (core + validation)
 
 ## TWO LIVE JOB DEFECTS ROOT-CAUSED + FIXED (Ken, observed during Gate 1 run 2026-07-13 ~02:40) — Status: VERIFIED offline (staged)
-Ken, live: "everyone is hauling, we can't have everyone doing any one task at a time, split up the workload" + "fallback for everyone to hunt... people with shitty hunting skill end up hunting boars and dying because they suck."
+Ken, live: prevent hauling from monopolizing the workforce + "fallback for everyone to hunt... people with shitty hunting skill end up hunting boars and dying because they suck."
 
 **Defect A — hunt deaths (TWO compounding causes, both fixed):**
 1. `FoodGatherer.HuntWildAnimals` designated BOTH `Wild` AND `WildAggressive` (boars/bears/wolves) for hunting. WildAggressive charges and mauls low-skill hunters. FIX: designate SAFE game only (`Wild`) — never auto-hunt WildAggressive. LAW: dangerous game is a future war-party actuator (skilled+armed only), never the starving-colony food loop.
@@ -2145,7 +2139,7 @@ Ken, live: "everyone is hauling, we can't have everyone doing any one task at a 
 
 Compile code=0, STAGED. Files: FoodGatherer.cs, JobRouter.cs (ApplyHuntGate, ReadSkillLevel generalized, DivideLabor, BestSkilled, SetJobPrio), ColonyBuilder.cs (labor-split phase). Suggested commit title: fix(colony): safe-game-only hunting + skill-gated hunters + labor division (no more boar deaths, no more all-hauling).
 
-## JSON MEMORY MIGRATION — DOCUMENTED / SPECIFIED (Ken: "document the next work... officially move to json memory") 2026-07-13
+## JSON MEMORY MIGRATION — DOCUMENTED / SPECIFIED (Design: plan the JSON memory migration) 2026-07-13
 Full spec: `docs/JSON_MEMORY_MIGRATION.md`. RECONCILE: current = mod -> HTTP /api/memory/* -> dashboard -> npc_memory.sqlite3 (keyword retrieval). Player2 probed: /v1/models + /v1/embeddings only (text-embedding-3-small 1536d); NO hosted DB (/v1/memory,/storage,/collections = 404) -> "player2 database" = OUR store powered by Player2 embeddings. TARGET: mod-local JSON memory (per save/settler) + embedding retrieval, drop the SQLite/HTTP bridge for memory. CRUX RISK documented: the living-world rumor layer is dashboard-side and must still reach mod-local memory (recommend Option 1: thin read-pull of world-event rumors, keep the tested Python world-sim). 6-phase additive/reversible plan (P0 embeddings core DONE -> P1 dashboard semantic retrieval -> P2 JSON dual-write -> P3 mod-local read+embed -> P4 rumor sync -> P5 cut bridge). Open decisions flagged for Ken. Ties to [[gm_embeddings]] core built + validated this session.
 
 ## JOB FIXES VERIFIED LIVE + clean Gate 1 run underway (2026-07-13 ~02:57)
@@ -2157,16 +2151,16 @@ JOB FIXES CONFIRMED WORKING LIVE:
 Pure soak re-armed for the 3-day window. Suggested commit title unchanged.
 
 ## CRITICAL INTEGRITY DEFECT CONFIRMED: mod free-builds roofs (Ken, live 2026-07-13 ~03:05) — Status: ROOT-CAUSED, fix SPECIFIED
-Ken watched a structure lay out then "auto built with invented resources, roof just spawning in — not intended." CONFIRMED via decompile:
+Ken watched a structure lay out then prevent construction with unavailable resources CONFIRMED via decompile:
 - `BaseBuildingInstance.AutoConstructSequence()` (decompiled line 963) = `EnterFoundationState(); EnterFinishedState();` — skips STRAIGHT to finished. NO resources consumed, NO settler labor. It is the game's creative/dev instant-build.
 - The mod calls it in TWO roof paths: `StockpilePlacer.KickRoofRow` (line 559, AutoConstructSequence on unqueued roof blueprints) and sets `BuildingPlacementManager.Autoconstruct=true` in TryPlaceRoofAt/TryPlaceRoofStrip. A PRIOR session added this to fix "roofs never build / rain on beds" — but it cheats the economy.
-- WALLS/FLOORS are DIFFERENT + legitimate: CommitPlayerBlueprint -> CacheBuildingInstance(view, false) fires ConstructionController.BlueprintPlaced -> real ConstructionPhase.Blueprint requiring resources + settler construction. (autoConstruct param = false.) So the CHEAT is roofs only; Ken's "invented resources" impression was dominated by the roof spawn-in.
+- WALLS/FLOORS are DIFFERENT + legitimate: CommitPlayerBlueprint -> CacheBuildingInstance(view, false) fires ConstructionController.BlueprintPlaced -> real ConstructionPhase.Blueprint requiring resources + settler construction. (autoConstruct param = false.) So the CHEAT is roofs only; Ken's unavailable resources impression was dominated by the roof spawn-in.
 - Evidence: telemetry "blueprints: (no blueprints pending)" with a complete house = pieces not lingering as construction jobs.
 **PROPER FIX (the real API, decompiled BaseBuildingInstance):** roofs must be placed in `ConstructionPhase.Blueprint` with a construction ORDER so settlers haul resources + build — via `SetConstructionPhase(ConstructionPhase, autoConstruct:false)` (line 1560) + whatever registers the order (walls get it from CacheBuildingInstance/BlueprintPlaced; roofs via SpawnRoofAutoTesting currently DON'T -> the "phantom blueprint" the autoconstruct hack papered over). Remove Autoconstruct=true + AutoConstructSequence entirely. TRADEOFF to validate: without the hack, roofs must actually get a construction order or they never build (the original "rain on beds"); the fix is to give them a REAL order, not force-finish them.
 **INVALIDATES the current Gate 1 run** — its roofs are free-built. Gate 1 must re-run after the fix (settlers hauling real resources for roofs, eyes-on).
 Suggested commit title (when fixed): fix(construction): remove instant free-build; roofs are real construction orders (resources + labor).
 
-## HONEST CONSTRUCTION FIX + CELLAR-DOWN (autonomous, Ken asleep, "deliver a mod that works") 2026-07-13 ~03:20
+## HONEST CONSTRUCTION FIX + CELLAR-DOWN (autonomous, working release) 2026-07-13 ~03:20
 Ken's goal reset: build to fullest spec, improvise+test+iterate, know how to play the game (Comprehensive Reference Guide provided). Deliver a working mod.
 **FIX 1 — honest roofs (deployed, validating):** replaced the free-build cheat with the game's REAL construction path. `AutoConstructSequence()` (decompiled = EnterFoundationState+EnterFinishedState, instant free) REMOVED from KickRoofRow; `Autoconstruct=true` REMOVED from TryPlaceRoofAt/Strip. New `SetBlueprintPhase(inst)` calls `SetConstructionPhase(Blueprint, autoConstruct:false)` -> UpdateJobManager -> CreateDeliverResourceJob (settlers HAUL materials) -> CreateConstructBuildingJob (settlers BUILD). Roofs now cost resources + labor exactly like walls. Ground truth: decompiled BaseBuildingInstance.SetConstructionPhase/UpdateJobManager. Walls/floors confirmed already honest (CacheBuildingInstance just registers; phase set by SpawnFromPool). Compile code=0, DEPLOYED. Validation in flight: house2/research must build with settlers hauling (roofs as pending blueprints, not spawned).
 **FIX 2 — cellar on flat terrain (staged):** CellarBuilder only mined HILL FACES -> "no minable hill face (flat terrain)" on Tranent grassland = cellar never dug = Gate 1 gap ("a cellar level is dug"). Added down-dig fallback per the guide ("dig a straight stair shaft down, 2+ levels"): a descending staircase of reachable single cells + a 3x3 room 2 levels down, marked via DigMarkerResourceManager (real DigGoal labor, earth = the wall). Compile code=0, STAGED (deploy next cycle).
@@ -2212,7 +2206,7 @@ The comprehensive build (honest construction + fast region scan + GetNode fix + 
 - FARM PLACED: "cabbage_cropfield 4x4 at (83,6,116), 16 cells verified — settlers will sow" — sustainable food (plan-exec-yield fix let farm get ticks).
 - CELLAR DUG: "marked 2 dig cells into hill face at (93,6,104) — settlers will mine it" — the GetNode(int,int,int) fix made CellarBuilder.NodeSolid read correctly (was always false -> never dug). Used the hill-face path (Tranent has elevation, surface 5..8); down-dig is the flat fallback.
 - planexec 1 shell done; NO deaths (5 settlers); ticks ~13s; honest blueprints.
-THE COLONY PLAYS THE GAME: builds honestly (real resources+labor), farms cabbage, digs a cold cellar, splits labor across roles, survives. This is the "deliver a mod that works" goal met at the CORE-LOOP level. Gate 1 soak (b4231xnmu, 75min) continues validating it holds over multiple in-game days (buildings complete, food sustains, no deaths).
+THE COLONY PLAYS THE GAME: builds honestly (real resources+labor), farms cabbage, digs a cold cellar, splits labor across roles, survives. This is the working release goal met at the CORE-LOOP level. Gate 1 soak (b4231xnmu, 75min) continues validating it holds over multiple in-game days (buildings complete, food sustains, no deaths).
 
 ## food-scan freeze bounded (staged) — autonomous 2026-07-13 ~05:10
 [mod:food-scan] 3000ms freeze: ForageFoodPlants scanned a radius x radius grid via GetPlant reflection with NO time budget — when nearby plants are foraged out it runs the whole grid finding nothing = multi-second freeze (same class as the map/site scans). FIX: 40ms budget per tick, re-scans next tick (targets marked incrementally). Compile code=0, STAGED (not deployed — Gate 1 soak b4231xnmu running; deploy next cycle or if a food-scan freeze appears in the soak). HuntWildAnimals iterates animals (bounded by count) — lower risk, left for now.
@@ -2225,14 +2219,14 @@ STAGED for next deploy: CountBuildings per-tick cache. Current final soak (b0clr
 NEXT FRONTIERS (all built, need validation/polish): upper-floor/rich-house fidelity; living-world Gates 2/3 (diplomacy rumor -> settler dialogue transcript, raid cascade — the chains are built + offline-proven, need a live capture); full-map forge re-export.
 Suggested commit: perf(colony): the mod plays the game — fast region scan, buffered logging, honest construction, survival priority, freeze reductions.
 
-## UNIT: multi-story forge houses (fidelity — Ken: "the fallback 7x6 house not the village generated house") — SPECIFIED 2026-07-13 ~05:50
+## UNIT: multi-story forge houses (fidelity — Design: the 7×6 fallback replaced the intended village design) — SPECIFIED 2026-07-13 ~05:50
 PLAN: PlanExecutor/HouseBuilder must build the FULL forge house design, not a bare ground shell. Forge plan.json gives per-house floors(2), cellar_depth(1), upper_floors{count, beams:wood_beam, stairs:wood_stair_straight}. Currently AdoptForgeRect->LayoutRect ignores all of it (1-story box).
 RECONCILE: structural laws (Comprehensive Guide 3): beams span between walls to support the floor above (15 wood each, ~3 tiles apart); stability 4 ground, -1/horizontal, inherited upward free; roofs need 2 stable edge points. Actuators: wood_beam, wood_floor, wood_wall_element, wood_stair_straight (all via StockpilePlacer.TryPlaceBuildingAt), roof via KickRoofRow (honest). HouseBuilder has single-story LayoutRect + Step (floor->walls->door->roof at ay+1).
 IMPLEMENT (bounded, floors=1 path UNCHANGED so the working build is safe): LayoutRect takes floors; generates per-level interior floors + perimeter walls at ay..ay+floors-1, BEAMS at each upper level (over interior, every 3 tiles), a STAIR column ground->top, roof at ay+floors. Step places floors->beams->walls->stairs->door->roof(top). PlanExecutor parses+passes floors/cellar; cellar_depth>0 triggers a CellarBuilder dig at the house.
 ACCEPTANCE: a forge 2-story house builds in-game with settlers hauling for every piece (honest), visible 2nd floor + stairs + roof-on-top, eyes-on screenshot; floors=1 unchanged. VALIDATE deferred to post-extended-soak deploy (don't interrupt blgx24e7h).
 
 ## MULTI-STORY FORGE HOUSES — IMPLEMENTED (compile-verified, staged) 2026-07-13 ~06:05
-Closes the fidelity gap (Ken: "the fallback 7x6 house not the village generated house"). HouseBuilder.LayoutRect now takes floors; for floors>1 it generates: ground floor (walls+floor+door, stair-base excluded) + per-upper-level BEAMS (every 3 interior tiles, Guide §3 support) + interior FLOORS + perimeter WALLS + a STAIR SHAFT (SE corner, stair on each level except the top landing) + roof at _roofLevel=ay+floors (on top). All honest blueprints via TryPlaceBuildingAt (settlers haul+build); floors=1 path is BYTE-IDENTICAL (working single-story build untouched). Wired end-to-end: PlanExecutor parses floors from plan.json -> AdoptForgeRect(floors) -> BuiltState v3 persists house.pf -> re-adoption regenerates. Compile code=0, STAGED.
+Closes the fidelity gap (Design: the 7×6 fallback replaced the intended village design). HouseBuilder.LayoutRect now takes floors; for floors>1 it generates: ground floor (walls+floor+door, stair-base excluded) + per-upper-level BEAMS (every 3 interior tiles, Guide §3 support) + interior FLOORS + perimeter WALLS + a STAIR SHAFT (SE corner, stair on each level except the top landing) + roof at _roofLevel=ay+floors (on top). All honest blueprints via TryPlaceBuildingAt (settlers haul+build); floors=1 path is BYTE-IDENTICAL (working single-story build untouched). Wired end-to-end: PlanExecutor parses floors from plan.json -> AdoptForgeRect(floors) -> BuiltState v3 persists house.pf -> re-adoption regenerates. Compile code=0, STAGED.
 VALIDATION DEFERRED: needs a FRESH house build to see the 2-story (current Tranent save has houses already built single-story; done-hash marks the plan complete). Validate on a fresh-save deploy or after clearing the house plan. The forge plan already emits floors=2 for houses (active_plan.json verified). Suggested commit: feat(construction): multi-story forge houses (beams/floors/stairs/roof-on-top) — no more fallback shell.
 
 ## UNIT 1: ROOFS — every building must be actually roofed (Ken eyes-on, fugazi correction) 2026-07-13 ~06:40
@@ -2358,7 +2352,7 @@ Compile-clean, DEPLOYED. VALIDATING on fresh Ampleforth (valley/spring, watcher 
 1-story adopt + FULL ROOF landing at y=6 by night 2. NOTE: existing colonies (Duninc) persisted floors=2 so the
 fix only applies to NEW adoptions — a persisted-2-story-house correction on reload is a follow-up if needed.
 
-## WORKSTATION PLACEMENT — systematic plan + ground-truth RECONCILE (2026-07-13, Ken: "plan out placement of every table")
+## WORKSTATION PLACEMENT — systematic plan + ground-truth RECONCILE (2026-07-13, Design: plan placement for each workstation)
 PLAN: docs/WORKSTATION_PLACEMENT_PLAN.md (SPECIFIED). Enumerated all ~30 crafting stations from the 782-building
 dump, grouped into Kitchen/Foundry/Workshop/Textile/Study, defined the claim rule (footprint + work-cell +
 designed aisle, no overlap with other claims/farm/stockpile/wall/path), workshop-room layout, deterministic
@@ -2378,7 +2372,7 @@ improvising) before I build 8.1-8.4. Also: extract TransformSettings.position fi
 = free orthogonal neighbour meanwhile).
 Suggested commit title: feat(colony): workstation placement plan + ground-truth geometry dump (RECONCILE)
 
-## *** FALLBACK HOUSE ROOT-CAUSED + FIXED *** (2026-07-13, Ken: "why do they keep building the 6x7 fallback")
+## *** FALLBACK HOUSE ROOT-CAUSED + FIXED *** (2026-07-13, Design: investigate repeated construction of the fallback house)
 ROOT CAUSE (two compounding bugs, both [REPRODUCED]):
  1) ORDERING: ColonyBuilder ran the BEDS priority (which calls HouseBuilder.Plan() = the hardcoded N=4 4x7
     shack) BEFORE the HOUSE priority (which calls PlanExecutor.TryAdoptFirstHouse()). Plan() sets _planned=true;
@@ -2394,14 +2388,13 @@ PROOF (machine, VERIFIED): set active_plan.json first house to a distinctive 9x7
 colony log: "[HouseBuilder] FORGE PLAN house 9x7 at (81,110) lvl 5 - VillageForge siting, no improvisation".
 Beds placed INSIDE the 9x7 footprint (82,111). cookfire built. Builder assigned, construction underway. Eyes-on:
 house9x7.png shows the footprint grid being laid. => the colony now builds the PLAN (LLM/forge) house, not the
-hardcoded fallback. Exactly Ken's ask: "build ANYthing the LLM suggests, anything other than a fallback."
+hardcoded fallback. Exactly Ken's ask: support arbitrary valid generated designs
 OPEN: let the 9x7 finish + eyes-on the completed structure; then wire the LLM to actually CHOOSE house dims/style
 (currently active_plan.json is a static forge output — the pipeline works, the LLM-variation is the next step).
 Suggested commit title: fix(colony): adopt VillageForge plan house before improvised fallback (root cause: tick ordering + unreachable poll)
 
 ## NO-FALLBACK POLICY + RESEARCH GATE + SOCIAL-HUB ROOT-CAUSE (2026-07-13, Ken 3 issues)
-Ken's law: "if there is a fallback then there is room for these errors... in the wild if you don't succeed you
-die. we should not offer fallbacks because it allows our system a way out instead of succeeding."
+Ken's law: require the primary design to succeed without a fallback
 (A) HOUSE FALLBACK REMOVED [done, compiled]: deleted the HouseBuilder.Plan() call in ColonyBuilder (beds only
     place inside a plan-adopted house now) AND neutralised HouseBuilder.Plan() itself (returns false, logs
     "NO improvised fallback"). Houses come ONLY from the VillageForge/LLM plan (adoption proven this session:
@@ -2419,7 +2412,7 @@ die. we should not offer fallbacks because it allows our system a way out instea
     is the single UI; remove the canned greeting (LLM-generated or none). Do NOT blind-patch - must click-test.
 Suggested commit title: feat(colony): no-fallback policy (delete improvised house) + research-gated farming + social-hub root-cause
 
-## UNIVERSAL RESEARCH GATE — done + PROVEN (2026-07-13, Ken: "EVERYthing that requires research MUST be gated")
+## UNIVERSAL RESEARCH GATE — done + PROVEN (2026-07-13, Design: enforce every research prerequisite)
 Re-scoped from "gate the farm" to the UNIVERSAL chokepoint. Every building placement (workstations via
 TryPlaceBuildingNear, house/plan/defense pieces via TryPlaceBuildingAt) routes through
 StockpilePlacer.CommitPlayerBlueprint. Added the research gate THERE => one gate covers everything, no per-caller

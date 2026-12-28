@@ -5,8 +5,7 @@ using System.Threading;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// MAIN-THREAD FREEZE DETECTOR (Ken, 2026-07-12: "the game is freezing
-    /// constantly, whatever is making it freeze we need to fix this").
+    /// MAIN-THREAD FREEZE DETECTOR (Design, 2026-07-12: monitor recurring freezes).
     ///
     /// A real WATCHDOG THREAD (immune to main-thread stalls) watches a
     /// heartbeat that Plugin.Update writes every frame. When the beat stalls

@@ -1,9 +1,7 @@
 # JSON Memory Migration — SPECIFIED (2026-07-13)
 
-**Directive (Ken):** "document the next work with the player2 database, so we can
-officially move to json memory." Miliardo's tip: Player2 added an OpenAI-compatible
-`/v1/embeddings` endpoint; Ken has already moved his X4 mod to JSON memory ("json
-memory over sql3, no http bridge required"). This doc is the workflow DOCUMENT step
+**Directive (Ken):** plan the Player2 database transition to JSON Miliardo's tip: Player2 added an OpenAI-compatible
+`/v1/embeddings` endpoint; Ken has already moved his X4 mod to JSON memory (use JSON in place of SQLite without an HTTP bridge). This doc is the workflow DOCUMENT step
 for doing the same in the Going Medieval mod. **SPECIFIED — not started.**
 
 ## RECONCILE — what exists today

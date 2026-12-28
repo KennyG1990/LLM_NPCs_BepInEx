@@ -83,8 +83,7 @@ namespace GoingMedieval.LLM_NPCs
                 object hunt = Enum.Parse(_animOrder, "Hunt");
                 object wild = Enum.Parse(_animTypeEnum, "Wild");
                 // WildAggressive (boars, bears, wolves) is DELIBERATELY EXCLUDED
-                // (Ken, live 2026-07-13: "people with shitty hunting skill end up
-                // hunting boars and dying"). A competent player never auto-hunts
+                // (Design, live 2026-07-13: assign hunting according to skill). A competent player never auto-hunts
                 // dangerous game — it charges and mauls the hunter. Safe game
                 // (Wild: deer, rabbit, fox) only. Deliberate dangerous hunts are a
                 // future war-party actuator (skilled+armed marksmen only), not the

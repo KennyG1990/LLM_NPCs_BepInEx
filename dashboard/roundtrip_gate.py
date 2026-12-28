@@ -17,7 +17,8 @@ NOTE: RESUME loads the most recent save. UI coords are the proven rel coords:
 import json, re, time, urllib.request
 
 BASE = "http://127.0.0.1:8714"
-STATUS_TXT = r"F:\DEV_ENV\projects\Mods\Going Medieval\LLM_NPCs_BepInEx\validation\colony_status.txt"
+from pathlib import Path
+STATUS_TXT = str(Path(__file__).resolve().parents[1] / "validation" / "colony_status.txt")
 
 def post(path, body=None):
     req = urllib.request.Request(BASE + path, method="POST",

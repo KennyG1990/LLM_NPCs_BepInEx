@@ -29,8 +29,7 @@ namespace GoingMedieval.LLM_NPCs
 
         private static bool _eventScanDone;
 
-        /// <summary>EVENT INTERACTOR groundwork (#34, Ken: "the game injects NPCs
-        /// and events... the engine needs to interact with them"). Cockhamsted
+        /// <summary>EVENT INTERACTOR groundwork (#34, Design: handle game-generated characters and events). Cockhamsted
         /// was WIPED after a story event ("he may be pursued") was blind-clicked
         /// through with no weapons in the colony. Dump every type that smells
         /// like the story/event/incident system so the interactor is written

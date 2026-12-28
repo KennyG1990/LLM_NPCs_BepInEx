@@ -6,9 +6,7 @@ using System.Text;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// WORLDMAP — full 3D spatial awareness (Ken: "the settlers need to know the
-    /// ENTIRE map — they build up (towers), down (cellars), and want to start new
-    /// villages and war each other"). This is the ENGINE layer: it consumes the
+    /// WORLDMAP — full 3D spatial awareness (Design: provide settlers with map-wide awareness). This is the ENGINE layer: it consumes the
     /// whole map deterministically so the LLM never has to. The LLM says "find me
     /// somewhere else to build"; this reads every voxel and hands back a compact,
     /// scored answer ("grid @x,z looks promising").
@@ -421,7 +419,7 @@ namespace GoingMedieval.LLM_NPCs
 
         /// <summary>FULL-RESOLUTION grid export — VillageForge's --from-game
         /// input, so master plans are generated against the REAL map. Format v2
-        /// (Ken 2026-07-13: "every map has a maximum depth of 16 layers" — the
+        /// (Design 2026-07-13: account for all 16 depth levels — the
         /// forge must see the vertical column, not just the surface):
         /// header "W H Y" (Y = level count), then FOUR blocks of H rows each:
         ///   1. class chars (~.T#^ space=none)

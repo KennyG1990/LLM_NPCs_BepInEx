@@ -1,6 +1,6 @@
 # Playbook → Actuator Binding Map (2026-07-12)
 
-**Source:** Ken's `F:\Downskies\going-medieval-ai-playbook.md` (the strategic rule layer).
+**Source:** Ken's `%ARCHIVE%\going-medieval-ai-playbook.md` (the strategic rule layer).
 **Binds to:** `docs/ACTUATOR_CATALOG.md` (the validated action space) + the Read Model (telemetry/census/alerts).
 **Status legend:** ✅ BOUND & LIVE · 🟡 STAGED (built, awaiting live validation) · 📋 SPECCED (design exists) · ❌ UNBOUND (needs new read/actuator).
 

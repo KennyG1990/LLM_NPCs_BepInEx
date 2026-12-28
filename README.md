@@ -34,9 +34,9 @@ The C# plugin no longer owns SQLite directly. It also does not use OpenRouter fo
 
 | Component | Path |
 | --- | --- |
-| Source | `F:\DEV_ENV\projects\Mods\Going Medieval\LLM_NPCs_BepInEx` |
-| Game | `E:\SteamLibrary\steamapps\common\Going Medieval` |
-| Deployed plugin | `E:\SteamLibrary\steamapps\common\Going Medieval\BepInEx\plugins\LLM_NPCs.dll` |
+| Source | `.` |
+| Game | `%STEAM_LIBRARY%\steamapps\common\Going Medieval` |
+| Deployed plugin | `%STEAM_LIBRARY%\steamapps\common\Going Medieval\BepInEx\plugins\LLM_NPCs.dll` |
 | Dashboard | `http://127.0.0.1:8714` |
 | SQLite DB | `%APPDATA%\Going Medieval\LLM_NPCs\memory\npc_memory.sqlite3` |
 | Mod logs | `%USERPROFILE%\AppData\LocalLow\Foxy Voxel\Going Medieval\LLM_NPCs\logs\` |
@@ -44,7 +44,7 @@ The C# plugin no longer owns SQLite directly. It also does not use OpenRouter fo
 ## Build
 
 ```batch
-cd /d F:\DEV_ENV\projects\Mods\Going Medieval\LLM_NPCs_BepInEx
+cd /d .
 dotnet build --configuration Release
 ```
 

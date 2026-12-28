@@ -6,8 +6,7 @@ using System.Reflection;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// COMPARATIVE ADVANTAGE (Ken: "Emmota Int 26 should research, not haul;
-    /// differentiate jobs people love from jobs they hate"). Per settler, read
+    /// COMPARATIVE ADVANTAGE (Design: prioritize research for high-intelligence workers). Per settler, read
     /// WorkerSkills (Level + GoalPreferenceLevel: passionate = bonus XP + mood,
     /// resentful = 0.2x XP + mood penalty) and set the game's OWN per-settler
     /// job priorities via WorkerGoapAgent.ChangeJobPriority(JobType, priority)
@@ -217,8 +216,7 @@ namespace GoingMedieval.LLM_NPCs
             return best;
         }
 
-        // ── LABOR DIVISION (Ken, live 2026-07-13: "everyone is hauling... we have
-        // to split up the workload"). Pin DISTINCT settlers to the essential
+        // ── LABOR DIVISION (Design, live 2026-07-13: keep some workers available for non-hauling tasks). Pin DISTINCT settlers to the essential
         // concurrent duties so the colony runs several tasks in parallel instead
         // of all converging on hauling. Builder is pinned by EnsureBuildPressure;
         // this adds a distinct COOK and FORAGER. Leftover settlers keep skill

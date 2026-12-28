@@ -4,8 +4,7 @@ using System.Reflection;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// THE PLANNER, leg 1 (Ken: "convert the map into a math grid the model
-    /// understands, like printers rasterize"). Renders the home region as an
+    /// THE PLANNER, leg 1 (Design: provide a numeric grid for map reasoning). Renders the home region as an
     /// LLM-readable character grid + colony summary — the world state the
     /// Player2 planning call reasons over (WHERE/WHAT/WHY/WHEN/HOW).
     ///

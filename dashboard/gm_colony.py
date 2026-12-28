@@ -1,6 +1,6 @@
 """
 gm_colony — colony-level STRATEGIC status for the dashboard (Ken, 07-09:
-"what data are we not tracking — fix it"). The mod's ColonyBuilder (the Strategic
+audit missing state). The mod's ColonyBuilder (the Strategic
 layer) POSTs its per-tick state here so the dashboard has a COLONY window, not just
 per-settler sheets. Latest-wins per save. OUR SQLite — nothing external.
 

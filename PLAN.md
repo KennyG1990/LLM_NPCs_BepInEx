@@ -15,7 +15,7 @@ Last updated: 2026-07-06
 
 This roadmap locks the implementation order for the design documents in:
 
-`C:\Users\Moshi\Desktop\X4 AI Influence\AI Influence - Systems - Going Medieval`
+`%USERPROFILE%\Desktop\X4 AI Influence\AI Influence - Systems - Going Medieval`
 
 The current validated prototype already proves the Player2-backed settler decision loop, dashboard backend, memory DB, RoleRAG endpoint, relationship/pressure APIs, game stream/control, and basic colony adviser persistence. The next work should build outward from that foundation instead of jumping to broad world simulation.
 

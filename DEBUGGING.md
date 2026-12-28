@@ -28,7 +28,7 @@ Valid save discovery route:
 ## Build Check
 
 ```batch
-cd /d F:\DEV_ENV\projects\Mods\Going Medieval\LLM_NPCs_BepInEx
+cd /d .
 dotnet build --configuration Release -t:Rebuild
 ```
 
@@ -120,7 +120,7 @@ Stage 2 action '<action>' failed safety validation
 ```powershell
 @'
 import sqlite3
-path=r'C:\Users\Moshi\AppData\Roaming\Going Medieval\LLM_NPCs\memory\npc_memory.sqlite3'
+path=r'%APPDATA%\Going Medieval\LLM_NPCs\memory\npc_memory.sqlite3'
 conn=sqlite3.connect(path)
 conn.row_factory=sqlite3.Row
 for r in conn.execute("select id, save_id, settler_id, action, reasoning, success, created_at from incidents where save_id='Wolferlow' order by id desc limit 12"):

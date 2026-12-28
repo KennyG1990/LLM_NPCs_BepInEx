@@ -82,7 +82,7 @@ NEW since ~05:40:
   autonomous diplomacy -> war_fatigue_peace round 18 (CONSEQUENCE: relation war->peace + 25g reparations) -> world event
   -> rumor -> Mariota voices it. Full chain (DB+log+transcript) in validation/chronicles/gate3_the_rumor_and_the_war.md.
   The ONLY open item: KEN READS THE TRANSCRIPT and agrees it's believable (a human gate).
-How Gate 2/3 were captured autonomously (Ken asleep, no in-game dialogue trigger): built the settler's REAL dialogue
+How Gate 2/3 were captured autonomously (no in-game dialogue trigger): built the settler's REAL dialogue
 context via the game's own build_dialogue_prompt_context, generated her line via Player2 on that context. Authentic path.
 
 ## *** BREAKTHROUGH — THE COLONY WORKS *** (2026-07-13 ~05:00, AUTONOMOUS)
@@ -102,7 +102,7 @@ Suggested commit: perf(colony): fast home-region scan + buffered logging + hones
 DEFERRED: upper-floor fidelity; full-map forge re-export (region scan exports only the box); bound [mod:food-scan] 3s freeze.
 
 ## PRIOR one-line (superseded ~04:30 — pre-breakthrough)
-## One-line state (2026-07-13 ~04:30, AUTONOMOUS — Ken asleep, goal: "deliver a mod that works")
+## One-line state (2026-07-13 ~04:30, AUTONOMOUS — goal: working release)
 FIVE fixes shipped this session, all in the deployed dll, region-scan validating NOW:
 (A) HONEST construction — removed the AutoConstructSequence free-build; roofs are real DeliverResourceJobs (settlers haul).
 (B) CELLAR on flat terrain — down-dig staircase (was hill-face only).
@@ -144,7 +144,7 @@ embeddings; 6-phase reversible plan; Option-1 rumor-sync recommended - needs Ken
 embeddings RAG wiring + JSON migration (both need a dashboard restart).
 
 ## PRIOR one-line (superseded ~02:30)
-**GATE 1 ATTEMPT IS LIVE.** Ken authorized full deploy ("game loaded, making dinner, do the rest") and is AWAY.
+**GATE 1 ATTEMPT IS LIVE.** Ken authorized full deploy (continue testing after loading) and is AWAY.
 Full batch DEPLOYED (kill+verify -> build deploy dll_in_sync -> dashboard restart with report_raid fix ->
 launch). World live 02:23 on Tranent autosave. PlanExecutor loaded the staged phase-1 plan (5 items, market
 village), 17 factions seeded, colony under autonomous management, waiting on the 206x206x16 worldmap scan
@@ -159,7 +159,7 @@ island, colony home (99,6,99), pop 4. Ken live at the machine — machine-state 
 
 ## What's deployed vs staged (CRITICAL — one build apart)
 - **Deployed dll (running now):** A (grid export) + B (faction seed) + snapshot-first siting + shack-disabled + all freeze/crash laws. NO PlanExecutor.
-- **Staged dll (compiled code=0, NOT deployed):** all of the above **+ Unit C PlanExecutor** (+ HouseBuilder.AdoptForgeRect/LayoutRect + v3 re-adoption, BuiltState v3 keys + PlanExecDoneHash, ColonyBuilder plan-poll/plan-adopt/plan-exec phases + `planexec:` telemetry line) **+ grid export v2 (4 blocks: class/surface/cellar-depth/tower — Ken's 16-layer ask) + TryPlaceBuildingNear budget/resume/snapshot-prefilter (kills the plan-manager 2906ms freeze class) + NPC-to-NPC lane backoff (kills the 181-suppressed churn; transcripts fire when the lane has budget) + Gate 3 link: EventInteractor→GameTruthBridge.ReportRaidIfRaid (real raids feed diplomacy, roster-matched attribution only)**. Forge renders orientation-LOCKED to the in-game view (Ken eyeballed: "it's B" = left-right mirror; _flipped_view, pixels only, plan.json hash-verified unchanged).
+- **Staged dll (compiled code=0, NOT deployed):** all of the above **+ Unit C PlanExecutor** (+ HouseBuilder.AdoptForgeRect/LayoutRect + v3 re-adoption, BuiltState v3 keys + PlanExecDoneHash, ColonyBuilder plan-poll/plan-adopt/plan-exec phases + `planexec:` telemetry line) **+ grid export v2 (4 blocks: class/surface/cellar-depth/tower — Ken's 16-layer ask) + TryPlaceBuildingNear budget/resume/snapshot-prefilter (kills the plan-manager 2906ms freeze class) + NPC-to-NPC lane backoff (kills the 181-suppressed churn; transcripts fire when the lane has budget) + Gate 3 link: EventInteractor→GameTruthBridge.ReportRaidIfRaid (real raids feed diplomacy, roster-matched attribution only)**. Forge renders orientation-LOCKED to the in-game view (Ken eyeballed: option B = left-right mirror; _flipped_view, pixels only, plan.json hash-verified unchanged).
 - **Plan channel STAGED:** `validation\active_plan.json` = market_village phase 1 for Tranent, anchored at home (99,99), every rect pre-verified flat+dry against `validation\worldmap_grid.txt` (research 5x5 @103,90; houses 7x6 @81,110 + @113,103; field @74,86 — all level 6). INERT until the staged dll deploys.
 - Dashboard: restarted earlier tonight (/api/diplomacy/seed live). **NEW uncommitted dashboard change needs a restart, bundle with deploy:** report_raid now makes every raid a propagatable world event (Gate 3 fix — raiders already at war used to produce no rumor) + extracted _propagate_to_all_settlers. 33/33 offline tests green (added test_gate3_cascade.py, 3/3, proving the raid→event→propagate→known_events→typed_memory chain end-to-end). 17 real factions in npc_memory.sqlite3.
 - forge2.py upgraded: `--anchor x,z` (plaza near colony home), surface-row parsing, FLAT-PAD fits() rule — the forge can no longer emit a rect the executor would refuse.
@@ -179,7 +179,7 @@ Then: **Gate 1 attempt** — Tranent qualifies as the fresh save: 3 hands-off in
 - **Eyeball queue for Ken (30s):** `tools\villageforge\fromgame_tranent\village_seed3_valley_market_village_phase1.png` — the anchored plan on his real map. Click-by-click: open file, confirm plaza sits on the settler camp area, confirm no lot touches water.
 
 ## Commit state
-Ken committed through Units A+B this session ("I just committed"). UNCOMMITTED since: Unit C (src/PlanExecutor.cs NEW, HouseBuilder.cs, BuiltState.cs, ColonyBuilder.cs, tools/villageforge/forge2.py, validation/active_plan.json, BACKLOG.md, this file).
+Ken committed through Units A+B this session (commit completed). UNCOMMITTED since: Unit C (src/PlanExecutor.cs NEW, HouseBuilder.cs, BuiltState.cs, ColonyBuilder.cs, tools/villageforge/forge2.py, validation/active_plan.json, BACKLOG.md, this file).
 **Pre-written commit title:** `feat(chronicle): Unit C PlanExecutor — forge plans drive in-game construction; anchored flat-pad from-game plans`
 
 ## Standing laws (unchanged, enforced)

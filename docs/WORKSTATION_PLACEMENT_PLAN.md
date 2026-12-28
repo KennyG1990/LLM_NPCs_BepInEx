@@ -1,7 +1,6 @@
 # Workstation Placement Plan — Going Medieval LLM_NPCs
 
-Status: **SPECIFIED** (2026-07-13). Author: agent, at Ken's direction ("systematically plan out the
-placement of every single table... where they should be placed for optimal construction").
+Status: **SPECIFIED** (2026-07-13). Author: agent, at Ken's direction (plan all workstations systematically).
 
 This replaces the improvised, spiral-search workstation placement (`StockpilePlacer.TryPlaceBuildingNear`)
 with a **deterministic, geometry-aware, workshop-zoned** scheme. It is the design; implementation follows

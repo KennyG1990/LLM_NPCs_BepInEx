@@ -578,9 +578,7 @@ namespace GoingMedieval.LLM_NPCs
                 _searchCooldownUntil = UnityEngine.Time.realtimeSinceStartup + 300f;
                 LLMNPCsPlugin.LogToFile($"[HouseBuilder] site search complete — no dry {fw}x{fh} footprint; cooling down 5 min");
 
-                // STARTER-SHACK FALLBACK — DISABLED BY KEN (2026-07-13: "I don't
-                // want a fallback basic house, the system needs to be able to
-                // reason around the end game which will be full of buildings").
+                // STARTER-SHACK FALLBACK — DISABLED BY KEN (2026-07-13: disable the generic starter building).
                 // The village layout intelligence moves to the OFFLINE
                 // VillageForge generator (visual validation first, then ported);
                 // in-game siting executes its plans instead of improvising.

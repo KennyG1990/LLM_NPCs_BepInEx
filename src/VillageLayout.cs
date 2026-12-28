@@ -3,9 +3,7 @@ using System;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// VILLAGE LAYOUT (Ken 2026-07-12: "this should only exist after they have
-    /// sited a plot for their village; the plaza is the center — everything
-    /// exists around it"). ONE village center, chosen once (the leader's sited
+    /// VILLAGE LAYOUT (Design 2026-07-12: create the plaza only after the village site is chosen and center development around it). ONE village center, chosen once (the leader's sited
     /// plot), holding a PLAZA — the open social heart with the hearth. Every
     /// building the architect designs takes a SLOT around the plaza, door
     /// facing in. This replaces near-home spiral placement, which produced two

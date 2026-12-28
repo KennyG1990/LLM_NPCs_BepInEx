@@ -169,7 +169,7 @@ namespace GoingMedieval.LLM_NPCs
         private void Update()
         {
             // FREEZE DETECTOR heartbeat — every frame, first thing (Ken 2026-07-12:
-            // "the game is freezing constantly"). The watchdog thread attributes
+            // repeated freezes). The watchdog thread attributes
             // any stall >2s to whatever phase was running.
             FreezeDetector.Beat();
             FlushLogPeriodic();   // buffered log -> flush at most 1/sec (perf: no per-line disk stall)

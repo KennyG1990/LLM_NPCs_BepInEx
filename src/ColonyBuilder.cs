@@ -110,8 +110,7 @@ namespace GoingMedieval.LLM_NPCs
                 Phase("alerts");
                 ColonyAlerts.Compute(pop);
 
-                // ── CRISIS REACTOR (#37, Ken: "they all died because of the
-                // warnings... there are all kinds of warnings here"). A warning
+                // ── CRISIS REACTOR (#37, Design: react to game warnings before casualties occur). A warning
                 // the system can see is a warning the system must ACT on.
                 // Starvation inverts the priority hierarchy: caps lift, radius
                 // stretches, every settler drops art/research for food work.
@@ -331,8 +330,7 @@ namespace GoingMedieval.LLM_NPCs
                     HouseSitePlanner.PlanOnce(live);
                 }
 
-                // ── COHERENCE (#32 slice 2, Ken: "they build their house a mile
-                // away from their stockpile... they stop doing anything"): when
+                // ── COHERENCE (#32 slice 2, Design: keep housing close to stockpiles): when
                 // the leader picks a build site, the CAMP MOVES THERE FIRST —
                 // stockpile, cookfire, wood and food work all re-anchor at the
                 // site BEFORE construction, so building is local, not a march.
@@ -426,8 +424,7 @@ namespace GoingMedieval.LLM_NPCs
 
                 // ── Strategic decision: ONE build per tick, highest priority first ──
 
-                // *** PLAN + HOUSE ADOPTION FIRST (Ken, 2026-07-13: "why do they keep
-                // building the fallback house?") *** This MUST run before any priority
+                // *** PLAN + HOUSE ADOPTION FIRST (Design, 2026-07-13: prefer the planned house over the default footprint) *** This MUST run before any priority
                 // that returns. The cookfire block (Priority 2) returns every tick on
                 // "search paused", so an adopt call placed lower was never reached —
                 // the plan never loaded (planexec: no plan) and the improvised 4x7
@@ -525,7 +522,7 @@ namespace GoingMedieval.LLM_NPCs
                 }
 
                 // *** PLAN HOUSE WINS OVER THE IMPROVISED FALLBACK *** (Ken, 2026-07-13:
-                // "why do they keep building this 6x7 fallback house"). ROOT CAUSE: the
+                // avoid repeated use of the 6×7 fallback). ROOT CAUSE: the
                 // beds priority below calls HouseBuilder.Plan() — the hardcoded N=4
                 // (4x7) shack — and sets _planned=true. TryAdoptFirstHouse (Priority 4,
                 // later in the tick) then bails on `IsPlanned` and marks adoption DONE,
@@ -540,9 +537,7 @@ namespace GoingMedieval.LLM_NPCs
 
                 // Priority 3: BEDS placed INSIDE the house rooms (on the interior
                 // floor cells), one per settler — not scattered outside.
-                // NO HARDCODED FALLBACK (Ken, 2026-07-13: "if there is a fallback then
-                // there is room for these errors... in the wild if you don't succeed you
-                // die"). The improvised HouseBuilder.Plan() shack is DELETED. Beds only
+                // NO HARDCODED FALLBACK (Design, 2026-07-13: do not substitute a fallback for the primary plan). The improvised HouseBuilder.Plan() shack is DELETED. Beds only
                 // place inside a house the VillageForge/LLM plan actually produced
                 // (adopted at the top of the tick). If the plan yields no buildable
                 // house, there is no house and no beds — the colony fails VISIBLY,

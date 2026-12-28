@@ -98,7 +98,8 @@ class Style:
         return 2 if rng.random() < bias else 1
 
 
-GRID_FILE = r"F:\DEV_ENV\projects\Mods\Going Medieval\LLM_NPCs_BepInEx\validation\worldmap_grid.txt"
+from pathlib import Path
+GRID_FILE = str(Path(__file__).resolve().parents[2] / "validation" / "worldmap_grid.txt")
 
 
 def load_game_terrain(sit, path=GRID_FILE):

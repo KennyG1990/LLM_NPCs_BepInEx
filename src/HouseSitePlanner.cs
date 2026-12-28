@@ -6,9 +6,7 @@ using Newtonsoft.Json.Linq;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// LEADER-VOICE SITE PLANNER (Ken: "ask the villagers where they want to build,
-    /// then find a spot that satisfies it — if everything's deterministic there's no
-    /// creativity"). This is the creative half: the colony's ELECTED LEADER speaks
+    /// LEADER-VOICE SITE PLANNER (Design: include resident preferences). This is the creative half: the colony's ELECTED LEADER speaks
     /// through the LLM and emits a PREFERENCE (near the forest, up high, away from the
     /// others), which the deterministic SiteScorer turns into real coordinates.
     ///

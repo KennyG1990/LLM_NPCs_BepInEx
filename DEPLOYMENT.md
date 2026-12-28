@@ -20,7 +20,7 @@ No OpenRouter API key is required. No `System.Data.SQLite.dll` or `SQLite.Intero
 ## Build
 
 ```batch
-cd /d F:\DEV_ENV\projects\Mods\Going Medieval\LLM_NPCs_BepInEx
+cd /d .
 dotnet build --configuration Release
 ```
 
@@ -50,7 +50,7 @@ It also removes obsolete SQLite plugin dependencies if present.
 ## Start Dashboard Backend
 
 ```batch
-cd /d F:\DEV_ENV\projects\Mods\Going Medieval\LLM_NPCs_BepInEx
+cd /d .
 python dashboard\dashboard_server.py
 ```
 

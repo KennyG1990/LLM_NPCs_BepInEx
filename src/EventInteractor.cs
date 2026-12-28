@@ -7,8 +7,7 @@ using System.Threading.Tasks;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// EVENT INTERACTOR (#34, Ken: "the game injects NPCs and events... the
-    /// engine needs to either stop these events or interact with them").
+    /// EVENT INTERACTOR (#34, Design: handle game-generated NPCs and events).
     ///
     /// Cockhamsted died for the lack of this: the Donald/Disciples event ("he
     /// may be pursued") was blind-clicked through while the colony had zero

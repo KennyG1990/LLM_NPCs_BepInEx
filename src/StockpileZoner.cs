@@ -6,8 +6,7 @@ using System.Reflection;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// STOCKPILE HYGIENE v3 (Ken: "they put poop with their food, they don't
-    /// differentiate what should be on a stockpile").
+    /// STOCKPILE HYGIENE v3 (Design: keep waste separate from food).
     ///
     /// v2 POST-MORTEM: it guessed group ids ("waste","carcass") that were never
     /// ground-truthed. HasGroupIdentifierEnabled(wrongId) returns false, the

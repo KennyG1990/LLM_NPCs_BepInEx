@@ -1,7 +1,6 @@
 # NPC Self-Building Framework (design)
 
-Requirement (Ken, 2026-07-06): "at some point we need a framework for the
-NPCs to be able to build their own buildings."
+Requirement (Design, 2026-07-06): let NPCs design and construct buildings
 
 Grounded in hooks that already exist and work:
 
