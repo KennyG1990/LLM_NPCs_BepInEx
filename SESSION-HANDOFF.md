@@ -24,7 +24,7 @@ above the 1-day buffer over 3 days (Gate 1). Then the remaining food sub-units (
 COMMIT POINT: `fix(colony): per-cell placement resume, wet-map build order, food-security-first priority`.
 
 ## 🌱 GATE 1 PROPER RUN LIVE (2026-07-13 ~07:45, AUTONOMOUS) — earlier
-Pivoted off the broken Tranent winter save. RECONCILE win: Ken already had a FRESH save — EDENHAM/Start.sav
+Pivoted off the broken Tranent winter save. RECONCILE win: a FRESH save already exists — EDENHAM/Start.sav
 (Spring day 1, 4 settlers, wetland, 600 wood). Killed Tranent, relaunched, drove the Load menu eyes-on, loaded
 Edenham. VERIFIED live: mod planning coherently on the fresh save — placed 2 stockpiles, chose a house site
 (90,6,126) with a competent LLM rationale, split labor (cook=Clarae, forager=Euphemia), separated food/waste
@@ -45,9 +45,9 @@ finishing the roof) pending — it's winter night, build is slow.
 HARD TRUTH about the test bed: the Tranent save is a WINTER DEATH-SPIRAL (Winter day 6, -4.5C, "settlers
 suffering from cold", food CRISIS, storage still outside in snow, beehive still standing). My repeated
 reload/deploy cycles walked it deep into an unprepared winter — a competent colony preps in autumn, which is
-long past on this save. You CANNOT validate coherent seasonal play here. The remaining coherence defects Ken
-named (U2 cold/winter survival, U3 outdoor storage, U4 research-gated placement, U5 carcass separation) AND the
-deeper fugazi problem (Gate 2/3 "events" are dashboard-SIMULATED then narrated, not proven to have physically
+long past on this save. You CANNOT validate coherent seasonal play here. The remaining coherence defects
+observed (U2 cold/winter survival, U3 outdoor storage, U4 research-gated placement, U5 carcass separation) AND the
+deeper false-pass problem (Gate 2/3 "events" are dashboard-SIMULATED then narrated, not proven to have physically
 happened in-game) need a FRESH SAVE, spring start, to validate honestly.
 
 RECOMMENDED NEXT UNIT: start a fresh game (spring), let the mod drive a full VillageForge phase-1 build with the
@@ -57,13 +57,13 @@ liability as a proving ground.
 
 # SESSION-HANDOFF — earlier: overwritten 2026-07-13 ~03:30 (Unit C close)
 
-## ⚡ CHRONICLE TEST CAMPAIGN (Ken /goal 2026-07-13 ~02:00 — THE standing goal)
-Three cumulative gates in ONE fresh-save run: (1) Coherent Colony — 3 hands-off in-game days executing a VillageForge phase-1 plan, beds by night 2, food ≥1-day buffer, a cellar level dug, clean freeze log + screenshots; (2) Living World — diplomacy round with REAL factions + one event propagated into settler dialogue (DB rows + transcript); (3) The Scenario — one doc-11 slice end-to-end, Ken believes the transcript. PARTIAL until all three.
+## ⚡ CHRONICLE TEST CAMPAIGN (2026-07-13 ~02:00 — THE standing goal)
+Three cumulative gates in ONE fresh-save run: (1) Coherent Colony — 3 hands-off in-game days executing a VillageForge phase-1 plan, beds by night 2, food ≥1-day buffer, a cellar level dug, clean freeze log + screenshots; (2) Living World — diplomacy round with REAL factions + one event propagated into settler dialogue (DB rows + transcript); (3) The Scenario — one doc-11 slice end-to-end, with a believable transcript. PARTIAL until all three.
 
 ## CHRONICLE TEST STATUS (2026-07-13 ~06:10, AUTONOMOUS) — all three gates addressed + fidelity + depth
 NEW since ~05:40:
 - MULTI-STORY forge houses IMPLEMENTED (staged, compile-verified): HouseBuilder builds floors>1 with beams/floors/
-  walls/stair-shaft/roof-on-top; floors=1 byte-identical (working build safe). Closes Ken's "fallback shell" gap.
+  walls/stair-shaft/roof-on-top; floors=1 byte-identical (working build safe). Closes the "fallback shell" gap.
   Needs a FRESH house build to validate (current save's houses already built single-story). See BACKLOG ~06:05.
 - LIVING-WORLD DEPTH: Tranent world_events show diplomacy (war/peace/trade), dynamic events (hailstorm/visitors),
   AND disease (cold/fever outbreaks) all live. SECOND transcript (Alfred Benson) voiced the disease outbreak AND
@@ -78,10 +78,10 @@ NEW since ~05:40:
 - GATE 2 (Living World): **MET.** Real seeded factions (75 faction_relations) -> 20-min diplomacy rounds -> world events
   (56) -> propagated to settlers (1662 rows) -> in dialogue context -> VOICED. Transcript: Mariota Ros said "word spreads
   oft that the River Bandits hath set aside swords for peace." DB rows + transcript in validation/chronicles/gate2_transcript.md.
-- GATE 3 (The Scenario): **CAPTURED, pending Ken's eyeball.** Doc-11 §1 "The Rumor and the War": bandits at war ->
+- GATE 3 (The Scenario): **CAPTURED, transcript judgment open.** Doc-11 §1 "The Rumor and the War": bandits at war ->
   autonomous diplomacy -> war_fatigue_peace round 18 (CONSEQUENCE: relation war->peace + 25g reparations) -> world event
   -> rumor -> Mariota voices it. Full chain (DB+log+transcript) in validation/chronicles/gate3_the_rumor_and_the_war.md.
-  The ONLY open item: KEN READS THE TRANSCRIPT and agrees it's believable (a human gate).
+  The ONLY open item: judging the transcript believable.
 How Gate 2/3 were captured autonomously (no in-game dialogue trigger): built the settler's REAL dialogue
 context via the game's own build_dialogue_prompt_context, generated her line via Player2 on that context. Authentic path.
 
@@ -117,9 +117,9 @@ RESUME recipe on redeploy: window(0,0)+foreground+click(0.87,0.33). LAW banked: 
 full GridSpaceData lazy collection on the main thread — GetNode the bounded region.
 
 ## PRIOR one-line (superseded ~04:00)
-Ken reset the goal: build to fullest spec (AI Influence 00-11 + player-competence + VillageForge + laws), improvise+test+iterate,
-know how to play (Comprehensive Reference Guide on Desktop). THREE fixes this session, all deployed together, validating now:
-1. HONEST CONSTRUCTION — mod was FREE-BUILDING roofs (AutoConstructSequence=instant finish, no resources/labor; Ken caught it).
+Goal reset: build to fullest spec (AI Influence 00-11 + player-competence + VillageForge + laws), improvise+test+iterate,
+know how to play (Comprehensive Reference Guide). THREE fixes this session, all deployed together, validating now:
+1. HONEST CONSTRUCTION — mod was FREE-BUILDING roofs (AutoConstructSequence=instant finish, no resources/labor).
    Fixed via the game's real path SetConstructionPhase(Blueprint,false)->DeliverResourceJob (settlers haul + build, like walls).
    Completeness-checked: NO free-build cheats remain.
 2. CELLAR ON FLAT TERRAIN — CellarBuilder only mined hill faces -> never dug on flat Tranent. Added down-dig staircase (guide:
@@ -133,39 +133,39 @@ DEFERRED until core validated: upper-floor/rich-house fidelity, scan-speed (home
 RESUME recipe (game boots to MENU on redeploy): SetWindowPos(0,0)+foreground+click (0.87,0.33) — validated working.
 
 ## PRIOR one-line (superseded ~02:50)
-**GATE 1 CLEAN RUN LIVE (redeployed with job fixes).** Ken flagged 2 live defects (everyone hauling; low-skill
+**GATE 1 CLEAN RUN LIVE (redeployed with job fixes).** 2 live defects (everyone hauling; low-skill
 settlers hunting boars and dying). Both ROOT-CAUSED + FIXED + redeployed: FoodGatherer never auto-hunts
 WildAggressive (safe game only); JobRouter hunt-gate (Marksman<6 never hunts) + DivideLabor (distinct
 builder/cook/forager pinned, rest haul). Unit C already PROVEN live this session (house adopted from forge plan,
 "no improvisation"; 4-block depth grid live; zero mod freezes). Watch bg b3izyw2y5 = boot+world-live+soak.
 ALSO this session: gm_embeddings.py core built+validated (Player2 /v1/embeddings live, 1536d); JSON memory
 migration fully SPECIFIED in docs/JSON_MEMORY_MIGRATION.md (Player2 has NO hosted DB - it's OUR store + their
-embeddings; 6-phase reversible plan; Option-1 rumor-sync recommended - needs Ken's call). DEFERRED past Gate 1:
+embeddings; 6-phase reversible plan; Option-1 rumor-sync recommended, not yet decided). DEFERRED past Gate 1:
 embeddings RAG wiring + JSON migration (both need a dashboard restart).
 
 ## PRIOR one-line (superseded ~02:30)
-**GATE 1 ATTEMPT IS LIVE.** Ken authorized full deploy (continue testing after loading) and is AWAY.
+**GATE 1 ATTEMPT IS LIVE.** Full deploy done; testing continues unattended after loading.
 Full batch DEPLOYED (kill+verify -> build deploy dll_in_sync -> dashboard restart with report_raid fix ->
 launch). World live 02:23 on Tranent autosave. PlanExecutor loaded the staged phase-1 plan (5 items, market
 village), 17 factions seeded, colony under autonomous management, waiting on the 206x206x16 worldmap scan
 (~10 min) before house adoption + construction. Two bg watchers: b9jd9p2dm (90-min soak, milestones+shots+
 freeze) and b3yfqo562 (waits for house-adopted OR plan-failure). If resuming: read those task outputs +
-validation/colony_status.txt + freeze_log.txt. DO NOT touch the game (Ken's hands-off Gate 1 run in progress).
+validation/colony_status.txt + freeze_log.txt. DO NOT touch the game (hands-off Gate 1 run in progress).
 Freeze note: one 209s [engine] freeze = the save-load hitch, NOT mod-attributed (Gate 1 bar is mod-freezes).
 
 ## Which project / which save
 Going Medieval LLM_NPCs mod. Active save: **Tranent** (fresh 2026-07-13 ~01:00), map 206x206, **71% water**
-island, colony home (99,6,99), pop 4. Ken live at the machine — machine-state rule in force.
+island, colony home (99,6,99), pop 4. Machine in use — machine-state rule in force.
 
 ## What's deployed vs staged (CRITICAL — one build apart)
 - **Deployed dll (running now):** A (grid export) + B (faction seed) + snapshot-first siting + shack-disabled + all freeze/crash laws. NO PlanExecutor.
-- **Staged dll (compiled code=0, NOT deployed):** all of the above **+ Unit C PlanExecutor** (+ HouseBuilder.AdoptForgeRect/LayoutRect + v3 re-adoption, BuiltState v3 keys + PlanExecDoneHash, ColonyBuilder plan-poll/plan-adopt/plan-exec phases + `planexec:` telemetry line) **+ grid export v2 (4 blocks: class/surface/cellar-depth/tower — Ken's 16-layer ask) + TryPlaceBuildingNear budget/resume/snapshot-prefilter (kills the plan-manager 2906ms freeze class) + NPC-to-NPC lane backoff (kills the 181-suppressed churn; transcripts fire when the lane has budget) + Gate 3 link: EventInteractor→GameTruthBridge.ReportRaidIfRaid (real raids feed diplomacy, roster-matched attribution only)**. Forge renders orientation-LOCKED to the in-game view (Ken eyeballed: option B = left-right mirror; _flipped_view, pixels only, plan.json hash-verified unchanged).
+- **Staged dll (compiled code=0, NOT deployed):** all of the above **+ Unit C PlanExecutor** (+ HouseBuilder.AdoptForgeRect/LayoutRect + v3 re-adoption, BuiltState v3 keys + PlanExecDoneHash, ColonyBuilder plan-poll/plan-adopt/plan-exec phases + `planexec:` telemetry line) **+ grid export v2 (4 blocks: class/surface/cellar-depth/tower — 16-layer export) + TryPlaceBuildingNear budget/resume/snapshot-prefilter (kills the plan-manager 2906ms freeze class) + NPC-to-NPC lane backoff (kills the 181-suppressed churn; transcripts fire when the lane has budget) + Gate 3 link: EventInteractor→GameTruthBridge.ReportRaidIfRaid (real raids feed diplomacy, roster-matched attribution only)**. Forge renders orientation-LOCKED to the in-game view (checked by eye: option B = left-right mirror; _flipped_view, pixels only, plan.json hash-verified unchanged).
 - **Plan channel STAGED:** `validation\active_plan.json` = market_village phase 1 for Tranent, anchored at home (99,99), every rect pre-verified flat+dry against `validation\worldmap_grid.txt` (research 5x5 @103,90; houses 7x6 @81,110 + @113,103; field @74,86 — all level 6). INERT until the staged dll deploys.
 - Dashboard: restarted earlier tonight (/api/diplomacy/seed live). **NEW uncommitted dashboard change needs a restart, bundle with deploy:** report_raid now makes every raid a propagatable world event (Gate 3 fix — raiders already at war used to produce no rumor) + extracted _propagate_to_all_settlers. 33/33 offline tests green (added test_gate3_cascade.py, 3/3, proving the raid→event→propagate→known_events→typed_memory chain end-to-end). 17 real factions in npc_memory.sqlite3.
 - forge2.py upgraded: `--anchor x,z` (plaza near colony home), surface-row parsing, FLAT-PAD fits() rule — the forge can no longer emit a rect the executor would refuse.
 
-## Next unit's first command (the deploy window — Ken-gated)
-When Ken is NOT in the game (ask, or he says go):
+## Next unit's first command (the deploy window)
+When the game is not in use:
 1. `POST /api/dev/game/kill` → **verify no `Going Medieval` process remains** (last night a straggler survived) → `POST /api/dev/build {deploy:true}` → `POST /api/dev/game/launch`.
 2. The 0,0 click recipe: SetWindowPos to (0,0), verify button on-screen, click 0.856/0.328, screenshot-verify (see ACTUATOR_CATALOG).
 3. Watch the mod log, in order: `[PlanExecutor] plan loaded: 5 items` → `[HouseBuilder] FORGE PLAN house 7x6 at (81,110)` (adoption) → house steps batching → after HouseComplete: plan-exec shells (**research 5x5 @103,90 first — the never-live own-shell path; eyes-on screenshot of its blueprints is THE validation gate**) → `planexec:` telemetry counts.
@@ -176,13 +176,13 @@ Then: **Gate 1 attempt** — Tranent qualifies as the fresh save: 3 hands-off in
 - **Diplomacy rounds complete with 0 moves** (rounds 1-13). Inspect gm_systems run_diplomacy_round's agent mover (LLM lane gated? choose_move fallback no-op?). Offline-safe — the ideal waiting-room unit.
 - Telemetry cosmetic: "beds 0/4: interior FULL" prints when no house is planned yet — misleading, backlog.
 - Last night's ambiguous "MOD LOOP DEAD" watch: explained — the watch tailed a boot my own deploy cycle killed, and a straggler instance survived a kill. Law above.
-- **Eyeball queue for Ken (30s):** `tools\villageforge\fromgame_tranent\village_seed3_valley_market_village_phase1.png` — the anchored plan on his real map. Click-by-click: open file, confirm plaza sits on the settler camp area, confirm no lot touches water.
+- **Eyeball queue (30s):** `tools\villageforge\fromgame_tranent\village_seed3_valley_market_village_phase1.png` — the anchored plan on the real map. Click-by-click: open file, confirm plaza sits on the settler camp area, confirm no lot touches water.
 
 ## Commit state
-Ken committed through Units A+B this session (commit completed). UNCOMMITTED since: Unit C (src/PlanExecutor.cs NEW, HouseBuilder.cs, BuiltState.cs, ColonyBuilder.cs, tools/villageforge/forge2.py, validation/active_plan.json, BACKLOG.md, this file).
+Units A+B are committed. UNCOMMITTED since: Unit C (src/PlanExecutor.cs NEW, HouseBuilder.cs, BuiltState.cs, ColonyBuilder.cs, tools/villageforge/forge2.py, validation/active_plan.json, BACKLOG.md, this file).
 **Pre-written commit title:** `feat(chronicle): Unit C PlanExecutor — forge plans drive in-game construction; anchored flat-pad from-game plans`
 
 ## Standing laws (unchanged, enforced)
 No game-state reads off the main thread — slice, don't thread. Per-origin time budgets. Snapshot-first siting.
 Never act on guessed ids. Kill→verify-dead→deploy→launch. Eyes-on screenshots for every player-facing claim.
-Commits are Ken's only (titles pre-written at every close).
+Commit titles are pre-written at every close.

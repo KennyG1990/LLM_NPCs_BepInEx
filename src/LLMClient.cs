@@ -71,7 +71,7 @@ namespace GoingMedieval.LLM_NPCs
             _httpClient = new HttpClient();
             _httpClient.Timeout = TimeSpan.FromSeconds(60);
 
-            // PROVIDER SELECTOR (Ken: Player2 joules ran dry — OpenRouter as
+            // PROVIDER SELECTOR (Player2 joules ran dry — OpenRouter as
             // configurable backup; the reference docs promise bring-your-own
             // backend anyway). OpenRouter is OpenAI-schema at /api/v1/..., so
             // the existing $"{_baseUrl}/v1/chat/completions" paths just work.
@@ -100,7 +100,7 @@ namespace GoingMedieval.LLM_NPCs
         public static string Provider = "player2";           // "player2" | "openrouter"
         public static string OpenRouterApiKey = "";
         public static string OpenRouterModel = "openai/gpt-oss-120b";
-        // PER-TASK MODEL ROUTING (Ken): applies on the OpenRouter provider —
+        // PER-TASK MODEL ROUTING: applies on the OpenRouter provider —
         // Player2's daemon owns its own endpoint model, so tasks can't split
         // there. LIVE tasks: npc_decisions | player_chat | npc_to_npc | adviser.
         // RESERVED (no LLM wired yet): planner | chronicle. Empty/missing/"player2"
@@ -569,7 +569,7 @@ namespace GoingMedieval.LLM_NPCs
         /// <summary>Real model list: Player2 entry + the OpenRouter catalog
         /// (public endpoint; key only needed for chat). The in-game panel's
         /// 'Fetch Models from OpenRouter' button lands here — no config-file
-        /// editing (Ken). Selecting a model switches provider live.</summary>
+        /// editing. Selecting a model switches provider live.</summary>
         public async Task<List<OpenRouterModel>> FetchAvailableModelsAsync()
         {
             var list = new List<OpenRouterModel> { new OpenRouterModel { Id = "player2", Name = "Player2 Model (local daemon)", IsFree = true } };

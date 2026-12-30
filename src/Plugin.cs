@@ -168,7 +168,7 @@ namespace GoingMedieval.LLM_NPCs
 
         private void Update()
         {
-            // FREEZE DETECTOR heartbeat — every frame, first thing (Ken 2026-07-12:
+            // FREEZE DETECTOR heartbeat — every frame, first thing (2026-07-12:
             // repeated freezes). The watchdog thread attributes
             // any stall >2s to whatever phase was running.
             FreezeDetector.Beat();
@@ -216,7 +216,7 @@ namespace GoingMedieval.LLM_NPCs
             DialogueManager?.OnGUI();
             // Mod toolbar + settings window: drawn from HERE because this OnGUI
             // provably renders in-game (chat windows do), while MenuIntegration's
-            // Unity-called OnGUI was observed dead during gameplay (Ken:
+            // Unity-called OnGUI was observed dead during gameplay (symptom:
             // 'there is no config menu'). Single render path.
             MenuIntegration?.DrawGUI();
 
@@ -251,7 +251,7 @@ namespace GoingMedieval.LLM_NPCs
                 SetupConfiguration();
                 LogToFile("[Plugin:Awake] Configuration setup complete");
 
-                // DASHBOARD AUTO-START (Ken believed this always existed — it
+                // DASHBOARD AUTO-START (assumed to exist already — it
                 // never did; the python process just happened to stay alive for
                 // days). If 8714 doesn't answer, spawn start_dashboard.bat
                 // hidden, so the colony's memory brain truly launches with the
@@ -329,7 +329,7 @@ namespace GoingMedieval.LLM_NPCs
                 "Fallback/default LLM model if per-task model is blank. Free models: " + string.Join(", ", LLMClient.FreeModels)
             );
 
-            // PROVIDER SELECTOR (Ken: Player2 joules ran dry). "player2" (local
+            // PROVIDER SELECTOR (Player2 joules ran dry). "player2" (local
             // daemon, default) or "openrouter" (uses LLM.ApiKey + LLM.Model).
             var provider = Config.Bind(
                 "LLM",
@@ -348,7 +348,7 @@ namespace GoingMedieval.LLM_NPCs
             LLMClient.OpenRouterModel = string.IsNullOrWhiteSpace(Model.Value) ? "openai/gpt-oss-120b" : Model.Value.Replace(":free", "");
             LLMClient.MaxCallsPerHour = Math.Max(1, callsPerHour.Value);
 
-            // PER-TASK MODELS (OpenRouter only; Ken: each brain gets the right
+            // PER-TASK MODELS (OpenRouter only; each brain gets the right
             // size). Each entry documents EXACTLY what that model does.
             var modelPlanner = Config.Bind("LLM.TaskModels", "Planner",
                 "",

@@ -1,4 +1,4 @@
-"""VillageForge v2 — PHASED, FORWARD-PLANNING, 3D (Ken's directive 2026-07-13).
+"""VillageForge v2 — PHASED, FORWARD-PLANNING, 3D (2026-07-13).
 
 THE CENTRAL IDEA: the endgame master plan is generated FIRST (the full walled
 town the reference guide's Stage 3 describes), then each PHASE builds a subset
@@ -64,9 +64,9 @@ class Situation:
 
 
 class Style:
-    """THE LLM'S EXPRESSIVE SURFACE (Ken 2026-07-13: the screenshots differ
-    because the PLAYERS differ — 'that person playing our game is the LLM
-    saying this is what we want; execute our generator'). The in-game
+    """THE LLM'S EXPRESSIVE SURFACE (2026-07-13: the screenshots differ
+    because the PLAYERS differ: here the LLM is the player, says what it wants,
+    and the generator executes it). The in-game
     architect lane fills exactly this JSON; deterministic code executes it.
     Every knob is a taste, not a correctness rule — correctness (terrain,
     stability, phases, reservations) stays in the generator."""
@@ -108,7 +108,7 @@ def load_game_terrain(sit, path=GRID_FILE):
     (already built) is treated like rock: never build on it.
     Format v2 (header "W H Y") ships FOUR blocks: classes, surface level,
     cellar-capable depth (solid diggable voxels below surface — the game's
-    16-layer verticality, Ken 2026-07-13), built-above. surf drives the
+    16-layer verticality, 2026-07-13), built-above. surf drives the
     FLAT-PAD rule; depth drives honest cellar assignment — the forge only
     plans a cellar where the ground can actually take one. Old 2-block
     files still load (depth simply stays unknown)."""
@@ -389,8 +389,8 @@ def master_plan(sit, t):
             "gate": gate, "gate_i": gate_i, "style": vars(st)}
 
 
-# ── ORIENTATION LOCK (Ken eyeballed 2026-07-13: the in-game view is the
-# LEFT-RIGHT mirror of raw grid draw order — "it's B"). All renders flip X
+# ── ORIENTATION LOCK (checked by eye 2026-07-13: the in-game view is the
+# LEFT-RIGHT mirror of raw grid draw order). All renders flip X
 # at DRAW TIME ONLY; plan/world coordinates never flip. ─────────────────────
 def _flipped_view(sit, t, mp=None):
     ft = [row[::-1] for row in t]

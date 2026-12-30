@@ -194,7 +194,7 @@ namespace GoingMedieval.LLM_NPCs
                             }
                         }
                 }
-                // FLAT-TERRAIN CELLAR (v2, Ken's guide 2026-07-13: use a straight stair run — hill-face mining fails on flat
+                // FLAT-TERRAIN CELLAR (v2, player guide, 2026-07-13: use a straight stair run — hill-face mining fails on flat
                 // grassland like Tranent, so the cellar never got dug = Gate 1 gap).
                 // Dig a DESCENDING STAIRCASE of single reachable cells (each one
                 // level down + one tile over, so every dig cell is reachable from

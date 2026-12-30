@@ -6,12 +6,12 @@ using System.Reflection;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// EQUIP LOGIC (Ken, high-return survival fix). Job assignment implies gear:
+    /// EQUIP LOGIC (high-return survival fix). Job assignment implies gear:
     /// a settler told to HUNT with no ranged weapon is a dead link (the overnight
     /// starvation run — hunters assigned, bows sitting unused in the stockpile).
     /// This is the programmatic "right-click a bow -> Equip" for capable hunters.
     ///
-    /// GAME-LEGAL chain (decompiled ground truth — NO stat cheat, Ken principle
+    /// GAME-LEGAL chain (decompiled ground truth — NO stat cheat, principle:
     /// execute the real game action):
     ///   pile.IsForbidden = false;
     ///   pile.equipTarget = humanoid;                 // private field (reflection)
@@ -196,8 +196,8 @@ namespace GoingMedieval.LLM_NPCs
 
         // Snapshot of unreserved ranged-weapon piles — STOCKPILE-STORED FIRST,
         // then GROUND piles. v1 only counted stored piles and reported "NONE in
-        // stockpile" while weapons lay in plain sight on the ground (Ken watched
-        // TWO colonies die around unclaimed arms). A weapon you can walk to IS
+        // stockpile" while weapons lay in plain sight on the ground (seen:
+        // TWO colonies dying around unclaimed arms). A weapon you can walk to IS
         // a weapon. Also counts melee piles so the report never again claims
         // an empty armory that isn't.
         public static int LastRangedStored, LastRangedGround, LastMeleeSeen;

@@ -85,7 +85,7 @@ namespace GoingMedieval.LLM_NPCs
             DefenseBuilder.Reset();
             GameTruthBridge.Reset();
             PlanExecutor.Reset();
-            // CROSS-VILLAGE STALENESS (caught live 2026-07-12: Ken's new game
+            // CROSS-VILLAGE STALENESS (caught live 2026-07-12: a new game
             // showed Dolgellau's worldmap stats verbatim — the site planner
             // scored the NEW map against the OLD village's terrain and reported
             // "NO site fits a 12x12 pad" on unscanned ground). These three keep

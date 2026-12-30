@@ -1,16 +1,16 @@
-"""VillageForge — offline coherent-village generator (Ken's directive 2026-07-13).
+"""VillageForge — offline coherent-village generator (2026-07-13).
 
-"Design some kind of system that works OUT of the game that can generate random
-coherent villages under the same context as in the game, then port it over.
-Input mimics the game situations; output we can SEE and validate."
+A system outside the game that generates random coherent villages under the same
+context as in the game, to be ported over. Input mimics game situations; the output
+can be seen and validated.
 
 INPUT  (Situation): seed, stage 1-4, population, biome terrain (water/forest/rock
         percentages mimic marsh/valley/hillside), map size.
-OUTPUT: village.png (the thing Ken judges) + plan.json (ordered blueprint list in
+OUTPUT: village.png (the picture that is judged) + plan.json (ordered blueprint list in
         the mod's actuator vocabulary: wood_wall_element/wood_door/wood_floor/
         building ids + cells — the port format).
 
-DESIGN LAWS (from Ken's reference screenshots):
+DESIGN LAWS (from reference screenshots):
  - The village REASONS TOWARD THE ENDGAME: stage 1 already lays the street grid
    and plaza that stage 4's walled town will need. No throwaway shacks.
  - Streets first, buildings on lots along streets, doors facing the road.

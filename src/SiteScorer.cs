@@ -5,7 +5,7 @@ using System.Text;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// SITE SCORER — the deterministic half of site selection (Ken: geometry
+    /// SITE SCORER — the deterministic half of site selection (geometry
     /// is math, the CHOICE is creativity). It takes a PREFERENCE (emitted by the
     /// elected leader's LLM voice — near the forest, up high, away from the others)
     /// and finds the real buildable sites that best satisfy it. The geometry is

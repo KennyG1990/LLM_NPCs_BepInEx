@@ -1,7 +1,7 @@
 # JSON Memory Migration — SPECIFIED (2026-07-13)
 
-**Directive (Ken):** plan the Player2 database transition to JSON Miliardo's tip: Player2 added an OpenAI-compatible
-`/v1/embeddings` endpoint; Ken has already moved his X4 mod to JSON memory (use JSON in place of SQLite without an HTTP bridge). This doc is the workflow DOCUMENT step
+**Goal:** move the Player2 database to JSON. Miliardo's tip: Player2 added an OpenAI-compatible
+`/v1/embeddings` endpoint; the X4 mod already uses JSON memory (use JSON in place of SQLite without an HTTP bridge). This doc is the workflow DOCUMENT step
 for doing the same in the Going Medieval mod. **SPECIFIED — not started.**
 
 ## RECONCILE — what exists today
@@ -98,7 +98,7 @@ and preserves the validated living-world layer whole.
 - **Rollback:** every phase is additive/parallel until P5; revert = stop reading JSON
   and delete the dir. P5 keeps the SQLite export as the restore point.
 
-## NOT IN SCOPE / OPEN DECISIONS FOR KEN
+## NOT IN SCOPE / OPEN DECISIONS
 - Rumor-coupling option (recommend Option 1).
 - Migrate existing saves' memory vs start-fresh at P5.
 - Embedding model pin (`text-embedding-3-small` default) vs `-large` (3072 dims) —

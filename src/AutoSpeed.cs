@@ -7,7 +7,7 @@ namespace GoingMedieval.LLM_NPCs
     /// OVERNIGHT AUTONOMY: game events (visits, wildlife, raids) AUTO-PAUSE the
     /// game; paused timeScale used to freeze the whole mod (fixed by realtime
     /// waits) but the WORLD still stands still until someone unpauses — fatal
-    /// for unattended overnight operation (Ken's goal). When full autonomy is on,
+    /// for unattended overnight operation (goal). When full autonomy is on,
     /// the colony unpauses ITSELF via the game's own GameSpeedManager
     /// (ground truth: SetSpeedFaster/SetSpeedNormal, CurrentSpeedIndex;
     /// IsFasterSpeedDisabled true during raids -> fall back to normal speed).

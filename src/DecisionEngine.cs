@@ -278,7 +278,7 @@ namespace GoingMedieval.LLM_NPCs
                         sb.AppendLine($"- WARNING: {context.Environment.NearbyThreats.Count} threat(s) nearby!");
                     }
                     sb.AppendLine();
-                    // PERSONAL LOG (Ken): the settler's lived experience — the same
+                    // PERSONAL LOG: the settler's lived experience — the same
                     // entries the player reads in the LOG tab ("Slept in the Rain",
                     // "got heated conversing with..."). Framed as autobiography so
                     // the LLM reacts as a PERSON, then asked the player's question.

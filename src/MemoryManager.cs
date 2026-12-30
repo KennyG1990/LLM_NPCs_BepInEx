@@ -408,7 +408,7 @@ namespace GoingMedieval.LLM_NPCs
                 { "social_logs", context.SocialLogs },
                 { "belief_logs", context.BeliefLogs },
                 { "colony_wealth", context.ColonyWealth },
-                // dashboard Character Sheet panels (Ken): hourly schedule dict
+                // dashboard Character Sheet panels: hourly schedule dict
                 // (normalize_schedule_entries expects hour->activity), weapon,
                 // faith. 'manage' settings await their game-surface ground truth.
                 { "schedule", context.Schedule },

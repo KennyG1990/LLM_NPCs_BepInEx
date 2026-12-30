@@ -32,7 +32,6 @@ The mod should behave like a Going Medieval version of an AI Influence layer:
 - Dashboard stream capture works after redeploy; latest screenshot artifacts include:
   - `validation\game-screen-after-relaunch.jpg`
   - `validation\game-screen-live-after-redeploy.jpg`
-  - `validation\game-screen-live-player2-repair-watch.jpg`
   - `validation\game-screen-adviser-live-map.jpg`
   - `validation\game-screen-final-live-validation.jpg`
 - Latest live mod log is `mod_20260705_113501.log`.

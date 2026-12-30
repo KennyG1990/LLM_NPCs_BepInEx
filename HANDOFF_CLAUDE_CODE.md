@@ -12,16 +12,16 @@ _Last updated: 2026-07-11 ~18:10 by Claude Code. Successor: pick up EXACTLY here
 - **ENV NOTE (Claude Code)**: PowerShell reaches localhost:8714 DIRECTLY — no Chrome relay for dashboard APIs (that gotcha is Cowork-specific). Game screenshots still via a browser tab on `/api/game/screen`.
 
 ## THE VISION (design intent)
-LLM-as-player: delegate immediate and long-term decisions to the model for immediate + long-term planning. End state: "leave it running for a day, come back to a village arguing about religion and politics, then they split into two villages and go to war." The 12 reference docs (00–11, in the mounted folder `AI Influence - Systems - Going Medieval` and re-uploaded copies) are the finished-mod spec. Lineages (children take father's surname), underground cellars, TTS voices — all planned.
+LLM-as-player: delegate immediate and long-term decisions to the model for immediate + long-term planning. Planned end state: over a day of unattended running the village argues about religion and politics, splits into two villages and goes to war. The 12 reference docs (00–11, in the mounted folder `AI Influence - Systems - Going Medieval` and re-uploaded copies) are the finished-mod spec. Lineages (children take father's surname), underground cellars, TTS voices — all planned.
 
-## HARD RULES (Ken-enforced, violations have cost colonies)
+## HARD RULES (violations have cost colonies)
 1. **WORKFLOW**: PLAN → RECONCILE → DOCUMENT → IMPLEMENT → VALIDATE → REVIEW → DOCUMENT → AAR. Non-skippable. AAR into BACKLOG.md.
 2. **Machine checks prove STATE; anything a user sees/feels needs EYES ON SCREEN** (screenshot + judge like a player). Also prove the NEGATIVE path.
 3. **NEVER act on guessed ids/names** — enum members via Enum.GetNames substring match, ids from live repository dumps. (HourType bug, zoner v2 no-op, both from guessing.)
 4. **"invoked" ≠ "placed" ≠ "built" ≠ "seen"** — count before/after, only persist verified success (roof counter lie closed a roofless house for weeks).
 5. **Every alert must have a reaction owner** — warnings that only decorate telemetry kill colonies (Llangefni starved next to its own FOOD IS SCARCE alert).
 6. **Survival constraints beat all other constraints** — peacetime bounds (caps, leash, quotas) must yield in crisis.
-7. **Coherence test**: "imagine you are the NPC — what would you WANT?" Judge outcomes, not mechanics.
+7. **Coherence test**: check every outcome against what the NPC itself would want. Judge outcomes, not mechanics.
 
 ## ARCHITECTURE (two layers + memory)
 - **Deterministic strategic layer** (C#, ticks ~13s in ColonyBuilder.OnTick): census → alerts → CRISIS check → home/site/move-in coherence → one build action per tick by priority (storage→cook→beds→house→research table→fletcher→farm...) → module ticks (research/production/farm/jobs/equip/schedule/zoner/events/deaths) → WriteStatus telemetry.
@@ -33,8 +33,8 @@ LLM-as-player: delegate immediate and long-term decisions to the model for immed
 - `dashboard/` — Python server + modules (gm_rolerag, gm_plans, gm_colony, gm_devops). Start via `start_dashboard.bat` (Plugin auto-spawns it if health probe fails).
 - `validation/` — colony_status.txt (THE telemetry, rewritten every tick), decompiled/ (ilspycmd output), built_state/, chronicles/, resource_taxonomy.txt, event_api.txt, filter_groups.txt, production_ids.txt, player2_dev_api.md.
 - `BACKLOG.md` — session ledgers, AARs, specs. READ THE LAST ~300 LINES FIRST.
-- `ROADMAP.md` — the SCALING ROADMAP (S1 pop-20/8h · S2 multi-village splits · S3 height maps — Ken 2026-07-12) + append-only verified history. Closing a milestone MOVES it here with cited validation.
-- Reference docs: `%USERPROFILE%\Desktop\X4 AI Influence\AI Influence - Systems - Going Medieval\00..11*.md`.
+- `ROADMAP.md` — the SCALING ROADMAP (S1 pop-20/8h · S2 multi-village splits · S3 height maps — 2026-07-12) + append-only verified history. Closing a milestone MOVES it here with cited validation.
+- Reference docs: `%REFERENCE_DOCS%\AI Influence - Systems - Going Medieval\00..11*.md`.
 - Game: `%STEAM_LIBRARY%\steamapps\common\Going Medieval\` (BepInEx plugins dir = deploy target).
 
 ## DEV LOOP (dashboard API, drive via in-page fetch from Claude-in-Chrome — sandbox can't reach localhost)
@@ -50,12 +50,12 @@ LLM-as-player: delegate immediate and long-term decisions to the model for immed
 - Chrome content filter can [BLOCK] responses — return sanitized counts/booleans from in-page fetch.
 - CDP calls time out at 45s — keep in-page scripts under that; they continue running after timeout.
 - .NET string literals are UTF-16: `strings -el` to grep DLLs.
-- Screenshots may capture Ken's desktop — never force_focus while he's actively using the machine.
-- BepInEx injection failed once after a mid-day relaunch (no mod log, no toolbar, no plugin lines in player.log) — resolved when Ken launched via Steam himself. If the LLM toolbar is missing at the main menu, the plugin is NOT loaded; check mod log freshness before debugging "bugs".
+- Screenshots may capture the desktop — never force_focus while the machine is in use.
+- BepInEx injection failed once after a mid-day relaunch (no mod log, no toolbar, no plugin lines in player.log) — resolved by launching via Steam by hand. If the LLM toolbar is missing at the main menu, the plugin is NOT loaded; check mod log freshness before debugging "bugs".
 
 ## GAME-API GROUND TRUTH (hard-won, do not re-derive)
 - **THE API INDEX (built 2026-07-11): `%PROJECTS%\Mods\Going Medieval\GameApiIndex\`** — the ENTIRE game decompiled (3,558 files under `src\`) + flat signatures index `api_index.txt` (54,670 lines, `Namespace.Type :: kind :: signature`; field-vs-property is first-class). Grep the index for existence/signatures FIRST, open src\ for behavior; `/api/dev/decompile` only to freshness-check a type. `INDEX_META.txt` has the DLL sha — REGENERATE after every game patch. Never guess type names or byte-scan the DLL again.
-- **HOW_THINGS_WORK.md (same folder — Ken's standing directive)**: the intent layer for future mod makers — how the API actually behaves, with preconditions/gotchas and live-validation dates. MAINTENANCE IS PART OF THE WORKFLOW: every newly ground-truthed mechanism gets a dated entry there during the DOCUMENT step, then SYNC TO THE STARFORGE VAULT: `Copy-Item "%PROJECTS%\Mods\Going Medieval\GameApiIndex\HOW_THINGS_WORK.md" "%NOTES%\wiki\going-medieval\how-things-work.md" -Force` (linked in that wiki's _index). Read it BEFORE touching an unfamiliar game system.
+- **HOW_THINGS_WORK.md (same folder — standing rule)**: the intent layer for future mod makers — how the API actually behaves, with preconditions/gotchas and live-validation dates. MAINTENANCE IS PART OF THE WORKFLOW: every newly ground-truthed mechanism gets a dated entry there during the DOCUMENT step, then SYNC TO THE STARFORGE VAULT: `Copy-Item "%PROJECTS%\Mods\Going Medieval\GameApiIndex\HOW_THINGS_WORK.md" "%NOTES%\wiki\going-medieval\how-things-work.md" -Force` (linked in that wiki's _index). Read it BEFORE touching an unfamiliar game system.
 - Roofs: place via `BuildingPlacementManager.SpawnRoofAutoTesting` with `Autoconstruct=true` save/restore; `CreateRoofs` collapses the check to gridPos ONLY; `CanPlaceRoof` demands support at y-1 (Wall|Voxel|Beam|Window|Door|BarnDoor), no blocker at cell (`~(Default|Floor|Rug)`); unbuilt blueprints block placement — kick them with `BaseBuildingInstance.AutoConstructSequence()` (see StockpilePlacer.KickRoofRow).
 - Events (#34): `GameEventSystem` (MonoSingleton).RunningEvents / IsBlockingEventRunning / StartEvent(id); `GameEventUtil.BuildDialogContent(instance, dialogIndex)` → DialogContent — **its members are public FIELDS, not properties** (WindowTitle, ContentTitle, ContentBodyText, Options[].Text) — reflect with field-or-property (`EventInteractor.Member`). ANSWER path (decompile-verified 2026-07-11): `GameEventSystemController.EventOptionChosen(instance,int)` is a NOTIFICATION RELAY ONLY (int = dialogShowingIndex, NOT the option) — the REAL write is `instance.stateMachine.currentPhase.OnClose(selectedOptionIndex)` (sets `switchPhaseIndexNextTick`; next Tick advances `choiceDestinationPhases[chosen]`). Choice dialogs = phase `ShowDialogPhaseBranching`; phases without `OnClose(int)` (e.g. `TraderVisitPhase`) have nothing to answer. Positive path on a live choice event still pending.
 - Filters/zones: `StockpileInstance.ResourcesFilter` — ids are blueprint strings; `RemoveAllowedResource(string)` / `AddAllowedResource(string)` / `IsBlueprintAllowed(string)` for spot-check verification. Resource taxonomy from ResourceRepository: `Category` (Ctg* flags) + `GroupIdentifier` (aggregate ALL repo fields, dedupe — first field is a weapons-only subcache).

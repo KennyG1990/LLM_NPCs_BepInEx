@@ -2,7 +2,7 @@
 gm_plans — persisted colony PLAN DOCUMENTS + LAWS (task #25, spec in BACKLOG).
 The Player2 Planner (#17) writes plans here; the executor consumes steps and
 reports status; laws are the governance layer's durable rules. OUR SQLite —
-nothing stored on Player2 servers (Ken directive).
+nothing stored on Player2 servers.
 
 Tiers: 'immediate' (3-5 crisis steps) and 'seasonal' ("winter is coming").
 Submitting a new plan for a tier RETIRES the previous one (replaced_at set),

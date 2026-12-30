@@ -132,7 +132,7 @@ namespace GoingMedieval.LLM_NPCs
 
         public void DrawOptionsOverlay()
         {
-            // MOD TOOLBAR (Ken: windows had NO obvious opener — the old button
+            // MOD TOOLBAR (windows had NO obvious opener — the old button
             // only rendered while the game's Options menu was open). Always
             // visible, top-right, one labeled button per mod window. Vanilla
             // tones: near-black panel, parchment text (full GM skin = #30 ph2).
@@ -1084,7 +1084,7 @@ namespace GoingMedieval.LLM_NPCs
             DrawTaskRow("adviser",       "Colony adviser",    openRouter);
             DrawTaskRow("planner",       "Colony planner",    openRouter);
 
-            // Reserved — no LLM behind this yet (Ken: reserve, greyed).
+            // Reserved — no LLM behind this yet (reserved, greyed).
             GUI.enabled = false;
             DrawReservedRow("Chronicle/deaths", "reserved — deterministic today");
             GUI.enabled = true;

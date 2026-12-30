@@ -5,7 +5,7 @@ using System.Reflection;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// WORKSTATIONS CRAFT THINGS (Ken's find): tables are production stations
+    /// WORKSTATIONS CRAFT THINGS: tables are production stations
     /// with QUEUES — the research table crafts 'Chronicle' resources (Job:
     /// Research) that advanced tech requires; the campfire crafts meals. The
     /// colony must KEEP QUEUES FILLED or stations sit idle forever (why the

@@ -5,7 +5,7 @@ using System.Reflection;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// WORK/LIFE BALANCE (Ken: exhausted settlers awake at 20h on default
+    /// WORK/LIFE BALANCE (exhausted settlers awake at 20h on default
     /// schedules). Applies the mood-aware "medieval 9-5" to every settler via
     /// the game's own HumanoidInstance.ChangeSchedule(hour, HourType)
     /// (decompiled :2452 — public, fires the schedule-changed notification):
@@ -20,7 +20,7 @@ namespace GoingMedieval.LLM_NPCs
         private static readonly HashSet<string> _done = new HashSet<string>();
         public static void Reset() { _done.Clear(); LastResult = "(idle)"; }
 
-        /// <summary>Ken's day: Work MOST of the day, RoleDuties some, Leisure
+        /// <summary>The target day: Work MOST of the day, RoleDuties some, Leisure
         /// evening, Sleep >=6h(we give 7), minimal Anything (meals only).
         /// `shift` = chronotype: night-owls live the same day, hours later.</summary>
         private static string HourPlan(int h, int shift)
@@ -87,7 +87,7 @@ namespace GoingMedieval.LLM_NPCs
                     var change = FindMethod(model, "ChangeSchedule");
                     if (change == null) { diag = "no ChangeSchedule on " + model.GetType().Name; continue; }
                     var hourT = change.GetParameters()[1].ParameterType;
-                    // PER-NPC chronotype (Ken: independent schedules, night owls
+                    // PER-NPC chronotype (independent schedules, night owls
                     // exist): perk-driven when readable, else stable id-hash
                     // variation of -1..+3h so the village doesn't move in
                     // lockstep. NightOwl perk -> +5h; SunSeeker -> -1h.

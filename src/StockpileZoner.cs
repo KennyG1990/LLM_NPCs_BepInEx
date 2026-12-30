@@ -152,7 +152,7 @@ namespace GoingMedieval.LLM_NPCs
                 if (zones.Count == _appliedForZoneCount) return LastResult;   // already applied this census
                 zones.Sort((a, b) => a.d.CompareTo(b.d));
 
-                // INSIDE-HOUSE OVERRIDE (Ken, eyes-on 2026-07-12: animal corpses
+                // INSIDE-HOUSE OVERRIDE (eyes-on 2026-07-12: animal corpses
                 // on a stockpile INSIDE the house — the house was sited over old
                 // zones, and "farthest" was still only d=7). Rules:
                 //   * a zone inside the house footprint is ALWAYS a pantry
@@ -203,7 +203,7 @@ namespace GoingMedieval.LLM_NPCs
         /// <summary>Snapshot every stockpile zone's rect (x0,z0,x1,z1). House
         /// siting must treat zone cells as BLOCKED — the Dolgellau longhouse
         /// was placed over the colony's zones, which is how a corpse pile ended
-        /// up indoors (Ken, eyes-on 2026-07-12). Called ONCE per site search;
+        /// up indoors (eyes-on 2026-07-12). Called ONCE per site search;
         /// the per-cell check is then plain arithmetic (no reflection in the
         /// hot loop — that class of scan froze the main thread 4 times today).</summary>
         public static List<int[]> GetZoneRects()

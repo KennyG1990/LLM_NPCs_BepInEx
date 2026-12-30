@@ -523,7 +523,7 @@ namespace GoingMedieval.LLM_NPCs
                             // tolerated the door cell). Ground truth: BuildingExists.
                             if (AnyBuildingAt(cx, ay, cz)) continue;
 
-                            // WORKSTATION COHERENCE (Ken, 2026-07-13 eyes-on: research
+                            // WORKSTATION COHERENCE (2026-07-13 eyes-on: research
                             // table ON the cabbage farm, tables crammed edge-to-edge
                             // with no room to stand, sitting unbuilt for hours). A
                             // workstation must be (a) OFF crop fields, (b) SPACED — no
@@ -625,9 +625,9 @@ namespace GoingMedieval.LLM_NPCs
                 listType.GetMethod("Add").Invoke(positions, new[] { cell });
                 // MEASURED success (ground truth: CreateRoofs silently no-ops when
                 // DragSpawnRoof's SpawnFromPool returns null or CanPlaceRoof rejects
-                // — 'ok: invoked' was a LIE; roofs never landed, Ken saw rain on
+                // — 'ok: invoked' was a LIE; roofs never landed, rain fell on
                 // beds). Count RoofComponentManager instances before/after.
-                // HONEST ROOFS (Ken, 2026-07-13): do NOT set Autoconstruct=true (that
+                // HONEST ROOFS (2026-07-13): do NOT set Autoconstruct=true (that
                 // instant-finished the roof for free). Place the roof as a blueprint,
                 // then KickRoofRow gives it a real DeliverResourceJob so settlers haul
                 // wood and build it — same economy as walls.
@@ -778,7 +778,7 @@ namespace GoingMedieval.LLM_NPCs
                         if (hasOrder) { queued++; break; }
                         bool stab = inst.GetType().GetProperty("HasStabilityToBuild")?.GetValue(inst, null) is bool s && s;
                         if (!stab) { noStab++; break; }
-                        // HONEST CONSTRUCTION (Ken, live 2026-07-13: the mod was
+                        // HONEST CONSTRUCTION (live 2026-07-13: the mod was
                         // free-building roofs with AutoConstructSequence = instant
                         // EnterFinishedState, no resources, no labor). The REAL fix
                         // (decompiled BaseBuildingInstance.SetConstructionPhase ->
@@ -1496,7 +1496,7 @@ namespace GoingMedieval.LLM_NPCs
         }
 
         /// <summary>True if a stockpile ZONE occupies EXACTLY this cell.
-        /// EXACT-cell semantics only (Ken visual-confirmed the bug: the old 3x3
+        /// EXACT-cell semantics only (bug confirmed on screen: the old 3x3
         /// neighborhood version false-positived on house walls merely ADJACENT
         /// to a zone — red-circle-blocked walls beside a stockpile that was
         /// clearly outside the building).</summary>
@@ -1547,7 +1547,7 @@ namespace GoingMedieval.LLM_NPCs
         /// <summary>True if a CROP FIELD occupies this cell or any of its 8 neighbours.
         /// Cropfields are the CropsController's system, NOT BuildingsManager — so
         /// BuildingExists is false on them and workstations were landing ON the farm
-        /// (Ken, eyes-on). Uses the game's own CropfieldExists (authoritative), owner
+        /// (eyes-on). Uses the game's own CropfieldExists (authoritative), owner
         /// resolved once and cached.</summary>
         public static bool AnyCropfieldNear(int x, int y, int z)
         {

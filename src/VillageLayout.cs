@@ -66,7 +66,7 @@ namespace GoingMedieval.LLM_NPCs
             };
             // Zone rects fetched once per call — the slot the Dolgellau longhouse
             // took contained the colony's stockpiles, putting a corpse pile
-            // INSIDE the house (Ken, eyes-on 2026-07-12). A slot with someone's
+            // INSIDE the house (eyes-on 2026-07-12). A slot with someone's
             // stockpile in it is not clear.
             var zoneRects = StockpileZoner.GetZoneRects();
             var swSlots = System.Diagnostics.Stopwatch.StartNew();

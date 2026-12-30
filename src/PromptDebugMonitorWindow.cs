@@ -29,7 +29,7 @@ namespace GoingMedieval.LLM_NPCs
             _tracePath = PromptTrace.GetTraceFilePath() ?? string.Empty;
         }
 
-        /// <summary>Toolbar entry point (Ken: windows had no obvious opener).</summary>
+        /// <summary>Toolbar entry point (windows had no obvious opener).</summary>
         public void Toggle()
         {
             _visible = !_visible;

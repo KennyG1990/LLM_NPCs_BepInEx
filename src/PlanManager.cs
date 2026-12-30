@@ -238,7 +238,7 @@ Respond ONLY with JSON:
                         break;
                     case "build":
                         if (args.Length < 1) { ok = false; outcome = "build needs (blueprint_id)"; break; }
-                        // COHERENCE GUARD (Ken, eyes-on 2026-07-12 00:00: a bed
+                        // COHERENCE GUARD (eyes-on 2026-07-12 00:00: a bed
                         // and a door standing alone in a field): furniture and
                         // structural pieces belong to the HOUSING system's
                         // interior/wall placement — a generic near-home spiral

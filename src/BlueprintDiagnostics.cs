@@ -5,7 +5,7 @@ using System.Reflection;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// track all player-visible state (Ken).
+    /// track all player-visible state.
     /// Reads the SAME per-blueprint truth the game's STATS panel shows the
     /// player. Ground truth (decompiled BaseBuildingInstance):
     ///   ConstructionPhase (Blueprint/...), Reachable, ResourcesAvailable,

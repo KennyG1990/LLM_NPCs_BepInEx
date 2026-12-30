@@ -3,8 +3,8 @@
 # Going Medieval — LLM NPCs — Handoff BACK to Fable
 
 *Written 2026-07-10 by Opus, handing the work back to Fable after picking up Fable 5's
-`HANDOFF_FABLE5.md`. This covers (1) what shipped this session, (2) the architectural
-decisions Ken and I reasoned through — especially the memory/standalone rework — and
+`HANDOFF_FABLE5.md`. This covers (1) what shipped this session, (2) the architecture
+decisions — especially the memory/standalone rework — and
 (3) the roadmap + hard-won gotchas. Read §2 carefully; it changes the direction.*
 
 ---
@@ -14,10 +14,10 @@ decisions Ken and I reasoned through — especially the memory/standalone rework
 The planning loop is **real and live now**: the elected leader speaks through the LLM,
 picks WHERE to build, and the colony builds there — validated in a live colony. WorldMap
 reads the whole 3D map. Equip, roofs (root-caused + fixed), per-task models, and a
-dashboard Colony tab all landed. **But Ken's verdict stands: the villagers still build the
+dashboard Colony tab all landed. **Still open: the villagers build the
 same 2-room roofless shack, just in a better spot.** The next real work is the **house
 PACKER** (a program-driven multi-room home) and **coherence** (anchor + build order), plus
-two architecture threads Ken decided on: **live-modding (hot-reload)** and **making the mod
+two architecture threads: **live-modding (hot-reload)** and **making the mod
 STANDALONE** (memory out of the dashboard, into mod-local JSON). Details in §2.
 
 ---
@@ -78,8 +78,8 @@ BUILT but not deployed (would kill the running colony).
 
 ## 2. ARCHITECTURE DECISIONS — read this, it changes direction
 
-### 2a. Ken's coherence verdict (the villagers don't act like villagers)
-Screenshot proof: same 2-room roofless shack, now on a mountain. Ken's callout, and he's right:
+### 2a. Coherence finding (the villagers don't act like villagers)
+Screenshot proof: same 2-room roofless shack, now on a mountain:
 1. **The settlement is SPLIT.** The leader's site moved the HOUSE, but stockpile/cook/beds still
    cluster at spawn — so the villagers built a lonely shack a long walk from their food and beds.
    FIX: move the colony ANCHOR to `ChosenSite` so ALL infra clusters there (currently only the
@@ -89,17 +89,17 @@ Screenshot proof: same 2-room roofless shack, now on a mountain. Ken's callout, 
 3. **It's a shack, not a home, and it has no roof.** The house layout is a HARDCODED template
    (`HouseBuilder` N=4, fixed 2-room). That's the real reason it's always the same building.
 
-### 2b. Real houses ARE possible — no hand-authored blueprints (Ken asked directly)
+### 2b. Real houses ARE possible — no hand-authored blueprints
 The shack is a template, not a limitation. We already: place buildings **cell-by-cell**
 (`StockpilePlacer.TryPlaceBuildingAt` — NOT limited to game prefabs), have **full spatial
 awareness** (WorldMap), and the LLM already emits JSON. The **one missing piece is the PACKER.**
-Agreed architecture (Ken chose the ambitious version):
+Architecture (the ambitious version):
 > **LLM writes a ROOM PROGRAM** (what rooms, sizes, WHY — 1 private bedroom per settler for the
 > privacy need, indoor kitchen for the rain, pantry, workshop; sized to pop + growth) →
 > **deterministic PACKER** lays rooms along a corridor spine on the chosen WorldMap pad, doors so
 > nobody walks through a bedroom, validates every cell → **existing per-cell builders** execute →
 > **ROOFED.** Judgment (which rooms/why) = LLM; geometry = packer. ~110 interior tiles.
-Ken's picks: **FULL program** (bedrooms+common+kitchen+pantry+workshop) and **LLM emits the room
+Chosen: **FULL program** (bedrooms+common+kitchen+pantry+workshop) and **LLM emits the room
 program** (max thought-into-output). Roofs are the prerequisite (a roofless 110-tile home is worse
 than the shack) — roof fix is done, validate it first.
 
@@ -116,10 +116,10 @@ than the shack) — roof fix is done, validate it first.
   building features, not a separate IDE.
 - Ask the *devs* (Foxy Voxel Discord) only for what the index can't tell us: is there a **stable
   modding API**, which namespaces are stable vs internal, and intent/preconditions on placement,
-  roofs, goals, save data. `DEV_QUESTIONS` list is in the chat log if Ken wants it as a file.
+  roofs, goals, save data. The `DEV_QUESTIONS` list is not yet a file.
 
-### 2d. THE DASHBOARD IS DEV-ONLY — the mod must ship standalone (Ken's hard requirement)
-Ken: the dashboard was only ever meant to **visualize** what the DB tracks so he can spot gaps.
+### 2d. THE DASHBOARD IS DEV-ONLY — the mod must ship standalone (hard requirement)
+The dashboard is only meant to **visualize** what the DB tracks, to spot gaps.
 The released mod must run **without** it.
 - **Standalone RELEASE BLOCKER found:** the mod doesn't just write to the dashboard — it **reads
   memory back** at runtime: `MemoryManager` does `GET /api/memory/context` before every LLM decision
@@ -145,13 +145,13 @@ Move the memory store + RoleRAG **into the mod**, standalone. Key realizations f
 - **Storage = mod-local JSON, no native libs.** Save separation = **folder-per-save**
   (`LLM_NPCs/saves/{saveId}/memories.json|relationships.json|npcs.json`), which is cleaner than a
   `save_id` column (physical separation → no cross-save leaks; only load the active save; new save =
-  new folder). Ken confirmed this is the target.
+  new folder). This is the target.
 - **Don't break the dashboard: DUAL-WRITE.** Mod writes JSON (source of truth) AND keeps POSTing to
   the dashboard (fail-silent) → the dashboard's views keep working as a **read-only mirror/window**.
   The mod flips its READ from `GET /api/memory/context` to a local C# RoleRAG. Dashboard off = mod
   fine, just no window to peek through.
-- **Wrap-the-dashboard-in-the-game idea (Ken proposed):** great for DEV convenience — the mod can
-  `Process.Start` the dashboard on load and kill it on exit so Ken never runs the bat (DO THIS, ~10
+- **Wrap-the-dashboard-in-the-game idea:** great for DEV convenience — the mod can
+  `Process.Start` the dashboard on load and kill it on exit so the bat is never run by hand (DO THIS, ~10
   lines). But NOT a release strategy: it'd mean shipping a **bundled Python web server** to players
   (PyInstaller, tens of MB, antivirus false-positives, port conflicts) and only HIDES the coupling.
   So: **auto-launch dashboard for dev + JSON memory for release** — not either/or.
@@ -159,7 +159,7 @@ Move the memory store + RoleRAG **into the mod**, standalone. Key realizations f
   ~10% surprise). The seam is clean (HTTP) and RoleRAG is keyword-based. **Validate memory-parity:
   an NPC must pull the SAME memories with the dashboard OFF as it did with it ON.**
 
-### 2f. Live-modding (hot-reload) — Ken wants it
+### 2f. Live-modding (hot-reload) — planned
 Can't skip **compile** (C#). CAN skip the **restart + save-reload** (the ~2-min colony-losing step
 we did a dozen times). BepInEx `ScriptEngine`: deploy the DLL to `BepInEx/scripts/`, press F6 →
 reloaded into the RUNNING game, colony intact. Loop becomes edit → build → F6. Unit 1 (Harmony
@@ -177,7 +177,7 @@ which helps).
 3. **Roofs live-validation** — deploy the roof fix, build a house to its roof step, confirm settlers
    construct the roof + it survives reload. (Fix is done; watch the CanPlaceRoof-needs-walls risk.)
 
-**Architecture threads Ken committed to:**
+**Architecture threads:**
 4. **Memory independence (#31)** — JSON store + C# RoleRAG + dual-write. Standalone RELEASE BLOCKER.
 5. **Live-mod Unit 2 (#30)** — ScriptEngine hot-reload.
 6. **Complete API index + `GameApi` layer** (§2c).
@@ -188,7 +188,7 @@ which helps).
 9. **Equip positive path (#22)** — a hunter equips a bow once one is crafted.
 
 **Housekeeping:**
-10. **File cleanup (#25)** — repo root has a pile of `.tmp_*` scratch files (Ken flagged; confirm
+10. **File cleanup (#25)** — repo root has a pile of `.tmp_*` scratch files (confirm
     the removal list before deleting — deletion is destructive).
 
 ---

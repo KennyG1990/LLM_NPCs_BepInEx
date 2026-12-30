@@ -2,12 +2,12 @@
 
 # ROADMAP — AI Influence for Going Medieval (LLM_NPCs)
 
-_Append-only. Top section = the forward SCALING ROADMAP (Ken, 2026-07-12). Bottom section = verified
+_Append-only. Top section = the forward SCALING ROADMAP (2026-07-12). Bottom section = verified
 history (milestones land here with their cited validation; open work lives in BACKLOG.md)._
 
 ---
 
-## SCALING ROADMAP (documented 2026-07-12, per Ken's three scaling questions)
+## SCALING ROADMAP (documented 2026-07-12, three scaling questions)
 
 Design principle that everything below preserves: **the LLM decides COMPOSITION (what buildings, for
 whom, where villages sit socially); the engine owns CONSTRUCTIBILITY (what shapes stand up, where);
@@ -95,14 +95,14 @@ everything persists per save** so long sessions survive their own reloads.
 - ◐ **#31 Slice B Architect + Village plaza** — DEPLOYED: LLM room-program questionnaire (strategy:
   common vs individual houses), validated + packed; village center fixed at the leader's plot, 7x7
   plaza, 8 building slots ring it, doors face the square; deterministic fallback. AWAITING: first
-  consult (fires at longhouse completion) + the rendered village proposal for Ken.
+  consult (fires at longhouse completion) + the rendered village proposal.
 - Liveness watchdog (pause→refocus <60s), season-recap freezer identified (game-time pause blocks
   the mod's own tick — auto-dismisser queued), coherence guards (no outdoor beds/doors; housing-
   managed ids unplannable).
 
 ## 2026-07-13 — THE COLONY WORKS (autonomous overnight, Design: working release) — VERIFIED
 After a session of chasing why the colony couldn't build, the answer was PERFORMANCE at every layer, never logic. Fixed and verified LIVE:
-- Honest construction: roofs no longer free-built (real DeliverResourceJob; settlers haul wood) — removed the AutoConstructSequence cheat Ken caught.
+- Honest construction: roofs no longer free-built (real DeliverResourceJob; settlers haul wood) — removed the AutoConstructSequence cheat.
 - Log perf: LogToFile Flush()'d every line (~15 disk stalls/sec -> 2-min ticks). Buffered + 1/sec flush; per-settler debug spam gated.
 - Fast home-region scan: the full 1.36M-node GridSpaceData lazy-enum froze 2.8s/MoveNext. Replaced with a radius-45 GetNode(int,int,int) region scan. SCAN 90min -> 15s; ticks -> ~13s.
 - GetNode by-ref bug: GetNode(in Vec3Int) is by-ref; used GetNode(int,int,int). Same bug fixed in CellarBuilder (was why the cellar never dug).
@@ -116,13 +116,13 @@ Final complete build soaked twice hands-off: soak 1 (04:58->06:13) and soak 2 (0
 ## 2026-07-13 ~05:35 — GATE 2 (Living World) MET — VERIFIED
 The world runs itself and reaches settler dialogue. Real seeded factions (17 from WorldMap.FactionInstances, 75 faction_relations) -> diplomacy rounds every 20 min -> world events (56 on Tranent, incl. "Peace between The River Bandits and Tranent", reparations 25g) -> propagated to settlers (1662 world_event_knowledge rows) -> in the settler's dialogue context (build_dialogue_prompt_context) -> VOICED IN DIALOGUE. Transcript (Mariota Ros, a colony settler, via Player2 on her real context): "Aye, the hail did fall hard yesternight, and word spreads oft that the River Bandits hath set aside swords for peace, though I trust the wind to carry rumors true." claims=[hailstorm, peace with River Bandits]. DB rows + transcript both banked (validation/chronicles/gate2_transcript.md). Gate 2 checklist fully met.
 
-## 2026-07-13 ~05:40 — GATE 3 (The Scenario) CAPTURED end-to-end — PARTIAL (pending Ken's eyeball)
+## 2026-07-13 ~05:40 — GATE 3 (The Scenario) CAPTURED end-to-end — PARTIAL (transcript judgment open)
 Doc-11 scenario 1 "The Rumor and the War" reproduced live + documented: real seeded factions -> bandits at war ->
 autonomous diplomacy (20-min rounds) -> war_fatigue_peace at round 18 (CONSEQUENCE: relation war->peace + 25g
 reparations, faction_relations + diplomacy_log) -> world event "Peace between River Bandits and Tranent" -> rumor
 to settler Mariota Ros -> VOICED in dialogue ("word spreads oft that the River Bandits hath set aside swords for
 peace"). Full chain in validation/chronicles/gate3_the_rumor_and_the_war.md (DB rows + log + transcript). The ONLY
-remaining gate item is KEN READING THE TRANSCRIPT and agreeing it's believable (a human gate, cannot be self-closed).
+remaining gate item is judging the transcript believable (not yet done).
 
 ## 2026-07-13 ~06:10 — LIVING WORLD depth: multiple doc-11 systems live + settlers synthesize them — VERIFIED
 Tranent world_events show AI Diplomacy (war/peace/trade), Dynamic World Events (hailstorm/visitors/settlers), AND

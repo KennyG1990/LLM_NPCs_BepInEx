@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 namespace GoingMedieval.LLM_NPCs
 {
     /// <summary>
-    /// THE ARCHITECT (#31 slice B, Ken 2026-07-12): villager + village context
+    /// THE ARCHITECT (#31 slice B, 2026-07-12): villager + village context
     /// goes to the LLM; it answers a design questionnaire (strategy: one common
     /// house or individual houses per NPC; rooms + sizes per building); the
     /// deterministic packer (HouseBuilder.LayoutV2) turns each program into a

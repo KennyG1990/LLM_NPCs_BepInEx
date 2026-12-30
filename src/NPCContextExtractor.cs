@@ -1229,11 +1229,11 @@ namespace GoingMedieval.LLM_NPCs
         [JsonProperty("health")] public HealthContext Health { get; set; }
         [JsonProperty("mood")] public string Mood { get; set; }
         [JsonProperty("mood_score")] public float MoodScore { get; set; }
-        // RELIGION (Ken: schism endgame fuel — villages arguing about faith).
+        // RELIGION (schism endgame fuel — villages arguing about faith).
         // Game surface: HumanoidInstance religiousAlignment / religionId.
         [JsonProperty("religion")] public string Religion { get; set; }
         [JsonProperty("religious_alignment")] public float ReligiousAlignment { get; set; }
-        // IDENTITY GAPS (Ken: character sheet missing what they FIGHT WITH,
+        // IDENTITY GAPS (character sheet missing what they FIGHT WITH,
         // what they CARRY, and their JOB PRIORITIES — the LLM can't want what
         // its context doesn't show). HumanoidInstance.GetWeapon/GetEquipment.
         [JsonProperty("weapon")] public string Weapon { get; set; }

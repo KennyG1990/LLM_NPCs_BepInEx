@@ -1638,7 +1638,7 @@ PLAYER2_SURFACE = [
     ("GET", "/v1/tts/eleven/models"), ("GET", "/v1/tts/eleven/user"),
 ]
 
-# EXPRESSLY STATED (Ken): every Player2 function the MOD calls, with call site.
+# EXPRESSLY STATED: every Player2 function the MOD calls, with call site.
 PLAYER2_CALLS_USED = [
     {"endpoint": "/v1/health", "method": "GET", "caller": "LLMClient.CheckHealthAsync", "purpose": "daemon liveness gate before decisions"},
     {"endpoint": "/v1/npc/games/{gameId}/npcs/spawn", "method": "POST", "caller": "LLMClient (GetOrCreateNpcId path)", "purpose": "register settler as Player2 NPC persona"},

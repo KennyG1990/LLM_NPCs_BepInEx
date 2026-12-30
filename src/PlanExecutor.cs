@@ -91,7 +91,7 @@ namespace GoingMedieval.LLM_NPCs
                 }
                 string hash = fi.Length + ":" + fi.LastWriteTimeUtc.Ticks;
                 if (hash == _loadedHash) return;                       // already loaded THIS session
-                // RE-VERIFY ON RELOAD (2026-07-13, Ken eyes-on: shells were left
+                // RE-VERIFY ON RELOAD (2026-07-13, eyes-on: shells were left
                 // roofless). We no longer SKIP a done-hash-matched plan on reload —
                 // we RE-LOAD and re-run it. Placement is idempotent (BuildingExistsAt
                 // fast-forwards built floors/walls/doors), so re-running only fills
@@ -127,7 +127,7 @@ namespace GoingMedieval.LLM_NPCs
                 {
                     Kind = kind,
                     X = (int)rect[0], Z = (int)rect[1], W = (int)rect[2], H = (int)rect[3],
-                    // PHASE-1 = BUILDABLE SINGLE-STORY (Ken, 2026-07-13): every building
+                    // PHASE-1 = BUILDABLE SINGLE-STORY (2026-07-13): every building
                     // in the plan was floors=2, but PlanExecutor only builds the ground
                     // shell and defers the upper floor — so the roof anchored at y=+2
                     // over a second story that never existed and floated forever. Every
@@ -155,7 +155,7 @@ namespace GoingMedieval.LLM_NPCs
         private static bool ResolveLevel(Item it)
         {
             if (WorldMap.LastScanTicks == 0) return false;     // snapshot not ready — retry later
-            // RE-VERIFY (2026-07-13, Ken eyes-on): if this building is ALREADY built,
+            // RE-VERIFY (2026-07-13, eyes-on): if this building is ALREADY built,
             // use its actual FLOOR level and SKIP the flat-pad check. The built walls
             // raise the re-scanned surface (6..7), which was falsely failing a
             // building that's already standing (so its roof never got added). Probe
@@ -292,7 +292,7 @@ namespace GoingMedieval.LLM_NPCs
                     }
                 }
 
-                // ROOF (2026-07-13, Ken eyes-on: shells were left ROOFLESS — the
+                // ROOF (2026-07-13, eyes-on: shells were left ROOFLESS — the
                 // building isn't done until it's roofed). One strip per z-row at
                 // ay+1; a strip only places once its supporting WALLS are built, so
                 // reject = wait, NOT skip. Item stays "building" until fully roofed.

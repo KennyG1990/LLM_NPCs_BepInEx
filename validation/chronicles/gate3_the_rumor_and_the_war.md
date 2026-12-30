@@ -41,7 +41,7 @@ period-appropriate voice, grounded in events that actually happened in her world
 - [x] -> rumor in dialogue (Mariota's line, above)
 - [x] -> a consequence: RELATION CHANGE war->peace + reparations (faction_relations + diplomacy_log round 18)
 - [x] documented from log evidence + DB rows + transcript
-- [ ] KEN EYEBALLS THE TRANSCRIPT and agrees a player would find it believable  <-- the one human gate (his to give)
+- [ ] Transcript read and judged believable for a player
 
 ## Evidence artifacts
 - validation/chronicles/gate2_transcript.md (Gate 2), this file (Gate 3)

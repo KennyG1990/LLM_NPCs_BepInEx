@@ -3,7 +3,7 @@
 # Going Medieval — LLM NPCs Mod — Handoff to Fable 5
 
 ## 0. TL;DR
-A BepInEx/Harmony C# mod (net472) that makes Going Medieval settlers **LLM-driven (Player2)** and gives the colony an **autonomous build-out system**. Overarching goal (Ken's): *the villagers build their own village organically, that makes sense (never a house in the water), driven by LLM reasoning + reliable deterministic execution.*
+A BepInEx/Harmony C# mod (net472) that makes Going Medieval settlers **LLM-driven (Player2)** and gives the colony an **autonomous build-out system**. Overarching goal: *the villagers build their own village organically, that makes sense (never a house in the water), driven by LLM reasoning + reliable deterministic execution.*
 
 **Most of the pipeline works and is verified live.** There is **one release-blocking bug**: the mod bloats/duplicates structures across reloads and can render saves unloadable. Fix that first.
 
@@ -14,7 +14,7 @@ A BepInEx/Harmony C# mod (net472) that makes Going Medieval settlers **LLM-drive
 - **Settler brain (Player2 LLM):** decides *WHAT each settler wants*, reasoned from mood/hunger/needs **+ colony alerts**. (`DecisionEngine`, `LLMClient`, `ColonyAlerts`.)
 - **Execution layer (deterministic, reliable):** *FORCES* the LLM's choice to actually happen via the game's real goals — **not stat cheats**. (`GameBridge.ForceGoal` → `WorkerGoapAgent.ForceNextGoalExclusive`.)
 
-Key principle Ken hammered: settlers can be **forced** (a player command reliably makes them act). So: **LLM decides → we force the real action**. Do NOT fake needs (the old `ExecuteEat` cheated the hunger stat — now fixed to force a real eat goal).
+Key principle: settlers can be **forced** (a player command reliably makes them act). So: **LLM decides → we force the real action**. Do NOT fake needs (the old `ExecuteEat` cheated the hunger stat — now fixed to force a real eat goal).
 
 ---
 
@@ -46,7 +46,7 @@ Legend: ✅ verified live · ◐ built, not fully verified · ⚠ known issue
 - **FoodGatherer.cs** ◐ — HUNT wild animals (`AnimalManager.Instance.Animals`; `AnimalInstance.SetOrder(AnimalOrderType.Hunt)` + `view.OnMarkForOrder`; wild = `AnimalType.Wild`) + FORAGE plants (`OrderType.Harvesting`). Bounded to home + session caps. Execution depends on LLM/mood.
 - **StockpilePlacer.cs** — core placement + census + water gate:
   - `TryPlaceStockpileNear` ✅ (registeredCells 16/16).
-  - `CommitPlayerBlueprint` ✅ — **no-cursor** build path: `SpawnFromPool → CreateAndReturnBuildingInstance → CacheBuildingInstance` (fires `ConstructionController.BlueprintPlaced` = the construction job) `→ ObjectPlacedOnMap`. (The old `SpawnBlueprint` = interactive cursor = the bug Ken caught.)
+  - `CommitPlayerBlueprint` ✅ — **no-cursor** build path: `SpawnFromPool → CreateAndReturnBuildingInstance → CacheBuildingInstance` (fires `ConstructionController.BlueprintPlaced` = the construction job) `→ ObjectPlacedOnMap`. (The old `SpawnBlueprint` = interactive cursor = the bug.)
   - `TryPlaceBuildingAt(x,y,z,id)` ✅ — exact-cell placement (walls/floors/doors/beds).
   - `TryPlaceRoofAt` ◐ — roofs via `BuildingPlacementManager.SpawnRoofAutoTesting` (roofs are COMPONENTS, not buildings). Invokes cleanly at **ay+1**; **not visually confirmed** + no real success check yet.
   - `IsDryBuildableGround` ✅ — gates placement on `StockpileManager.CanPlaceStockpile(cell,false)` which reliably **rejects water/slopes** (building `CanPlace` does NOT).

@@ -62,7 +62,7 @@ namespace GoingMedieval.LLM_NPCs
                 int cook = StockpilePlacer.CountBuildings("camp_fire");
                 int beds = StockpilePlacer.CountBuildings("hay_sleeping_spot");
                 int food = TotalFoodNutrition();
-                LastNutrition = food;   // crisis reactor reads this (Ken: warnings must trigger reactions)
+                LastNutrition = food;   // crisis reactor reads this (warnings must trigger reactions)
 
                 if (food >= 0 && food < Math.Max(1, pop) * 8)
                     a.Add($"FOOD IS SCARCE (stored nutrition {food} for {pop} settlers) — hunt, forage, or farm and cook meals before anyone starves.");

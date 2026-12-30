@@ -25,7 +25,7 @@ namespace GoingMedieval.LLM_NPCs
         private static bool _dumped = false, _doneThisSession = false;
 
         // Priority list — substring matches against node ids. Canon order
-        // (Ken's v1.1.x player guide, 2026-07-12): ARCHITECTURE FIRST — it
+        // (v1.1.x player guide, 2026-07-12): ARCHITECTURE FIRST — it
         // gates beams (15 wood, wall-to-wall), and beams gate every upper
         // storey AND safe cellar ceilings. Then agriculture (the sustainable
         // food leg) and tailoring (flimsy starting clothes carry a standing

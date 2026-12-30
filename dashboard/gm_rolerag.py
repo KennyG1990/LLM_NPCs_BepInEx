@@ -2,7 +2,7 @@
 GM RoleRAG — graph-guided, boundary-aware retrieval for settler minds.
 Port of the PROVEN x4_neural_link/bridge/rolerag.py onto the GM schema,
 implementing arXiv 2505.18541 §3.4 (analyze -> three-route retrieve) with the
-x4 improvement Ken's crew added: LOCAL FACTS (the settler's own name, role,
+x4 improvement: LOCAL FACTS (the settler's own name, role,
 spouse, colony) OUTRANK the out-of-scope refusal guard.
 
 Replaces the old 'RoleRAG' in /api/memory/context, which was keyword-overlap

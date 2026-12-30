@@ -1,4 +1,4 @@
-# P6 — AI Diplomacy: Design for Sign-off (SPECIFIED 2026-07-12)
+# P6 — AI Diplomacy: Design (SPECIFIED 2026-07-12)
 
 **Target:** reference doc `03 - AI Diplomacy.md` + its load in scenarios 1/3/4/5 of doc 11.
 **Principle (3-layer):** deterministic simulation decides WHAT IS TRUE (relations, wars, treaties, fatigue); the LLM decides only WITHIN BOUNDED MENUS (which proposal to make, proclamation text); the game supplies ground truth (faction roster, alignment, raid attributions).
@@ -34,12 +34,12 @@
 ## Validation plan (declared now)
 1. OFFLINE unit tests (no game): round ticker determinism, fatigue→peace path, alliance-shatter cascade, treaty caps, banishment/pardon, reparations sizing. Negative: illegal move rejected + fallback fires; LLM returning garbage → deterministic fallback; round idempotency on reload.
 2. LIVE (deploy window): factions seeded from real roster; a raid changes relations and starts/updates a war with casualties from the real DeathChronicler; a proclamation reaches a settler's dialogue context (scenario-1 slice).
-3. EXPERIENCE gate (Ken): reads a proclamation in dialogue that matches actual events.
+3. EXPERIENCE gate: read a proclamation in dialogue that matches actual events.
 
 ## Out of scope (this unit)
 Territory transfers (needs map ownership model), faction leader characters, scenario-3 combat direction, player-initiated diplomacy UI.
 
-## Sign-off asks (Ken)
+## Open questions
 - Round cadence default 20 real minutes? (config `dip_round_minutes`)
-- OK that the player settlement participates as a faction (can be warred on / allied)?
+- Should the player settlement participate as a faction (can be warred on / allied)?
 - Proclamation tone: period-flavored short (1-2 sentences) vs longer missives?

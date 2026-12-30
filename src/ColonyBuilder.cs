@@ -39,7 +39,7 @@ namespace GoingMedieval.LLM_NPCs
         // same id, so bed placement self-limits at one-per-settler.
         private const string BedId = "hay_sleeping_spot";
         private const string CookId = "camp_fire";
-        // BASIC tier (Ken): pick what the CREW CAN BUILD — plain research_table
+        // BASIC tier: pick what the CREW CAN BUILD — plain research_table
         // needs Construction 10 nobody has; basic needs 60 wood and no skill wall.
         private const string TableId = "basic_research_table";
 
@@ -114,7 +114,7 @@ namespace GoingMedieval.LLM_NPCs
                 // the system can see is a warning the system must ACT on.
                 // Starvation inverts the priority hierarchy: caps lift, radius
                 // stretches, every settler drops art/research for food work.
-                // Threshold from the player-competence canon (Ken's v1.1.x guide,
+                // Threshold from the player-competence canon (v1.1.x player guide,
                 // 2026-07-12): a settler needs ~12 raw food/DAY (one meal = 12
                 // raw). The old pop*6 fired at HALF a day's need — malnutrition
                 // was already degrading work speed by then. One full day's
@@ -208,7 +208,7 @@ namespace GoingMedieval.LLM_NPCs
                 Phase("build-pressure");
                 JobRouter.EnsureBuildPressure(live, BlueprintDiagnostics.Pending);
 
-                // LABOR DIVISION (Ken, live 2026-07-13): split the workload so the
+                // LABOR DIVISION (live 2026-07-13): split the workload so the
                 // colony doesn't all pile onto hauling — distinct cook + forager
                 // pinned alongside the pinned builder; the rest keep skill routing.
                 Phase("labor-split");
@@ -441,7 +441,7 @@ namespace GoingMedieval.LLM_NPCs
                 // VERIFIED world census (phantom instances filtered out), so a
                 // reload with an existing stockpile places NOTHING — the session
                 // cap is only a belt-and-suspenders bound within one session.
-                // STORAGE PRESSURE (Ken, live): 100+ loose piles sprawling on the
+                // STORAGE PRESSURE (live): 100+ loose piles sprawling on the
                 // ground means the zones are FULL — a colony that plans ahead adds
                 // storage before goods rot in the rain. Expand up to 4 zones.
                 bool storageFull = ResourceUnforbidder.LastTotal > 80 && stockpiles < 4;
@@ -502,7 +502,7 @@ namespace GoingMedieval.LLM_NPCs
                 // Priority 2.5: BUTCHERING TABLE — hunted corpses are NOT food
                 // until butchered (production id 'meat'); the colony starved
                 // beside a stockpile full of animal corpses because this link
-                // was missing from the survival chain (Ken, eyes-on 2026-07-12).
+                // was missing from the survival chain (eyes-on 2026-07-12).
                 // The campfire's 'meal' order sits ingredient-less without it.
                 Phase("butcher-count");
                 int butcher = StockpilePlacer.CountBuildings("butchering_table");
@@ -521,7 +521,7 @@ namespace GoingMedieval.LLM_NPCs
                     ProductionPlanner.Tick("butchering_table", "meat");
                 }
 
-                // *** PLAN HOUSE WINS OVER THE IMPROVISED FALLBACK *** (Ken, 2026-07-13:
+                // *** PLAN HOUSE WINS OVER THE IMPROVISED FALLBACK *** (2026-07-13:
                 // avoid repeated use of the 6×7 fallback). ROOT CAUSE: the
                 // beds priority below calls HouseBuilder.Plan() — the hardcoded N=4
                 // (4x7) shack — and sets _planned=true. TryAdoptFirstHouse (Priority 4,
@@ -566,7 +566,7 @@ namespace GoingMedieval.LLM_NPCs
                         // then beds land on the floor next pass. No sleeping in rain.
                         if (r != null && r.StartsWith("ok")) return;
                     }
-                    // NO outdoor fallback (Ken, eyes-on 2026-07-12: a bed alone in
+                    // NO outdoor fallback (eyes-on 2026-07-12: a bed alone in
                     // a field). A full interior is a HOUSE-EXTENSION need (#31
                     // Packer), not a license for lawn furniture. Report honestly.
                     LastAction = $"beds {beds}/{pop}: interior FULL — house extension needed (#31); no outdoor bed";

@@ -39,7 +39,7 @@ namespace GoingMedieval.LLM_NPCs
         // Everyone's SAFE food jobs go to priority 1 (harvest, plant, cook, haul,
         // animals, fish); research/art drop to 4. Applied once per crisis entry.
         private static bool _crisisApplied = false;
-        // HUNTING (0x20) is NOT here (Ken, live 2026-07-13: low-skill settlers
+        // HUNTING (0x20) is NOT here (live 2026-07-13: low-skill settlers
         // forced to hunt were engaging boars and DYING). Hunting is gated to
         // skilled marksmen separately — see ApplyHuntGate.
         private static readonly int[] SafeFoodJobs = { 0x10, 0x40, 0x400, 1, 0x10000, 0x100000 }; // Harvesting,PlantCropfields,Cooking,Hauling,Animal,Fishing
@@ -86,7 +86,7 @@ namespace GoingMedieval.LLM_NPCs
         /// <summary>Crisis over: allow skill routing to reassert.</summary>
         public static void ExitCrisis() { _crisisApplied = false; }
 
-        // FOOD WARNING TIER (Ken's playbook §2: stock < 12×3×settlers → raise
+        // FOOD WARNING TIER (playbook §2: stock < 12×3×settlers → raise
         // farming/hunting BEFORE crisis). Gentler than crisis: food jobs to
         // priority 2, NOTHING suspended — research and art continue.
         private static bool _foodPressureApplied = false;
@@ -367,7 +367,7 @@ namespace GoingMedieval.LLM_NPCs
                 if (!have.TryGetValue(skill, out var v)) continue;
                 // 1=first (high skill or passionate), 2=good, 3=default, 4=hates it
                 int prio = v.pref < 0 ? 4 : (v.lvl >= 10 || v.pref >= 2) ? 1 : (v.lvl >= 5 || v.pref == 1) ? 2 : 3;
-                // HUNT SAFETY GATE (Ken, live 2026-07-13): a passion for hunting
+                // HUNT SAFETY GATE (live 2026-07-13): a passion for hunting
                 // does NOT make a low-skill settler survive a boar. Marksman below
                 // HuntGateLevel never gets Hunting elevated — forced to 4 (never),
                 // so only the skilled bowman hunts. Deaths came from exactly this.

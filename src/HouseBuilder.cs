@@ -78,7 +78,7 @@ namespace GoingMedieval.LLM_NPCs
 
         /// <summary>True when (x,z) lies within the planned house footprint
         /// (interior + wall ring). Used by StockpileZoner to keep corpse/refuse
-        /// roles OUT of the family home (Ken, eyes-on 2026-07-12: corpse
+        /// roles OUT of the family home (eyes-on 2026-07-12: corpse
         /// stockpile inside the house — the house was placed over old zones).</summary>
         public static bool FootprintContains(int x, int z)
         {
@@ -255,7 +255,7 @@ namespace GoingMedieval.LLM_NPCs
             LayStrip(g, north, 1, depthN, corrY0 - 1, W);
             LayStrip(g, south, corrY0 + corrW + 1, H - 2, corrY0 + corrW, W);
             // exterior door at the spine end FACING the village plaza/home —
-            // buildings open onto the center (Ken's plaza rule), never away.
+            // buildings open onto the center (plaza rule), never away.
             g[(hx <= ox + W / 2) ? 0 : W - 1, corrY0] = 2;
 
             // translate marks into world cells
@@ -341,7 +341,7 @@ namespace GoingMedieval.LLM_NPCs
                 return false;
             }
             _planned = true;
-            // ROOF RE-VERIFY (2026-07-13, Ken eyes-on: houses flagged 'complete' but
+            // ROOF RE-VERIFY (2026-07-13, eyes-on: houses flagged 'complete' but
             // ROOFLESS — rows that rejected while walls were still building had been
             // skipped-and-counted, then persisted as done). On reload ALWAYS re-run
             // the roof pass from row 0: KickRoofRow no-ops on roofs that exist and
@@ -446,7 +446,7 @@ namespace GoingMedieval.LLM_NPCs
 
         public static bool Plan(GameObject settlerGo)
         {
-            // FALLBACK DISABLED (Ken, 2026-07-13): the hardcoded N=4 (4x7) improvised
+            // FALLBACK DISABLED (2026-07-13): the hardcoded N=4 (4x7) improvised
             // shack is banned. Houses come ONLY from the VillageForge/LLM plan via
             // AdoptForgeRect. If no plan produces a buildable house, the colony gets no
             // house and fails visibly — no silent fallback to mask a broken plan.
@@ -460,7 +460,7 @@ namespace GoingMedieval.LLM_NPCs
             if (node == null) { LastStep = "house: no home/settler node"; return false; }
             int ay = node[1], nx = node[0], nz = node[2];
 
-            // HOUSEPLANNER v2 (Ken): if the elected leader chose a build site (LLM
+            // HOUSEPLANNER v2: if the elected leader chose a build site (LLM
             // preference -> deterministic SiteScorer pad), plan the house THERE
             // instead of the near-home default — the leader's judgment drives WHERE.
             // Set before the persisted-plan check so adoption keys off the real site.
@@ -513,7 +513,7 @@ namespace GoingMedieval.LLM_NPCs
                 return false;
             }
 
-            // VILLAGE PLAZA SLOTS first (Ken's rule: one center, buildings ring
+            // VILLAGE PLAZA SLOTS first (rule: one center, buildings ring
             // it, doors facing in). Spiral search survives only as fallback.
             VillageLayout.EstablishIfNeeded();
             if (VillageLayout.TryGetSlot(BuiltState.VillageQueueIndex, fw, fh, out int sox, out int soz, out int say, out string slotName))
@@ -578,7 +578,7 @@ namespace GoingMedieval.LLM_NPCs
                 _searchCooldownUntil = UnityEngine.Time.realtimeSinceStartup + 300f;
                 LLMNPCsPlugin.LogToFile($"[HouseBuilder] site search complete — no dry {fw}x{fh} footprint; cooling down 5 min");
 
-                // STARTER-SHACK FALLBACK — DISABLED BY KEN (2026-07-13: disable the generic starter building).
+                // STARTER-SHACK FALLBACK — DISABLED (2026-07-13: no generic starter building).
                 // The village layout intelligence moves to the OFFLINE
                 // VillageForge generator (visual validation first, then ported);
                 // in-game siting executes its plans instead of improvising.

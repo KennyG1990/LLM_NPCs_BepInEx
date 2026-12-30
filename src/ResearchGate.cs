@@ -15,7 +15,7 @@ namespace GoingMedieval.LLM_NPCs
     /// planting it with no unlock check. This mirrors the game's own gating so the mod
     /// never builds/plants what a player couldn't.
     ///
-    /// NO FALLBACK (Ken's law): if availability cannot be determined, returns FALSE —
+    /// NO FALLBACK (rule): if availability cannot be determined, returns FALSE —
     /// we do NOT place the unverifiable thing. A visibly missing farm/building is the
     /// honest signal to fix the gate, not silent illegal placement.
     /// </summary>

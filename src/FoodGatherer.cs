@@ -24,7 +24,7 @@ namespace GoingMedieval.LLM_NPCs
         private static int _huntSession = 0, _forageSession = 0;
         private const int HuntCap = 16, ForageCap = 40;
 
-        /// <summary>CRISIS (#37, Ken: Llangefni starved AFTER hitting these very
+        /// <summary>CRISIS (#37: Llangefni starved AFTER hitting these very
         /// caps — "hunt+0 forage+0" during a famine with animals all over the
         /// map). When the colony is starving, the peacetime don't-strip-the-map
         /// bounds YIELD: caps ignored, callers widen the radius. Survival

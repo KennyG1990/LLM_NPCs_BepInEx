@@ -1,6 +1,6 @@
 # Workstation Placement Plan — Going Medieval LLM_NPCs
 
-Status: **SPECIFIED** (2026-07-13). Author: agent, at Ken's direction (plan all workstations systematically).
+Status: **SPECIFIED** (2026-07-13). Author: agent. Scope: plan all workstations systematically.
 
 This replaces the improvised, spiral-search workstation placement (`StockpilePlacer.TryPlaceBuildingNear`)
 with a **deterministic, geometry-aware, workshop-zoned** scheme. It is the design; implementation follows
@@ -21,7 +21,7 @@ stop a table from being placed:
 - one tile from another table (no inter-table spacing),
 - with its work-access cell blocked (so the settler can never stand to build or operate it → sits unbuilt for hours).
 
-Result (Ken, eyes-on 2026-07-13): research table ON the cabbage farm, tables crammed edge-to-edge occupying
+Result (eyes-on 2026-07-13): research table ON the cabbage farm, tables crammed edge-to-edge occupying
 each other's work cells, none of them ever built.
 
 ## 2. Ground truth: the game already gives us the geometry
